@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밴드부 노래매듭</title>
+<meta name="claude:search" content="밴드부 노래매듭(SONG KNOT)의 소개 페이지. 검은 배경에 육각 배지 로고를 쓰고, 스크롤하면 점토 질감의 매듭과 리본이 화면을 따라 내려온다. 활동 연혁, 활동 계획, 지원비·연습·멘토 멘티, 공연 영상 섹션이 있는 펑크 느낌의 동아리 홍보 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 고정 WebGL 캔버스(리본) 위로 한 줄 본문이 흐르고, 리본은 좌우 여백을 오가며 스크롤을 따라 내려온다 */
+:root{--ink:#0a0a0b;--ink2:#17171a;--paper:#f4f2ee;--mute:#a9a8a4;--pink:#ffe14d;--yellow:#ffe14d;--line:rgba(244,242,238,.16);
+--f-d:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-b:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.7 var(--f-b);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px;padding:0 16px;transition:transform .3s ease;background:rgba(8,8,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav.hide{transform:translateY(-101%)}.nav:focus-within{transform:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-size:21px;line-height:1;text-decoration:none}
+.brand img{height:34px;width:auto;display:block}
+@media (max-width:480px){.nav{height:54px;padding:0 10px}.brand img{height:30px}.brand span{display:none}.nav ul a{padding:7px 9px;font-size:14.5px}}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:7px 12px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mute);transition:background .2s,color .2s}
+.nav ul a:hover{background:var(--ink2);color:var(--paper)}
+main{position:relative;z-index:1}
+.wrap{width:min(780px,100% - 32px);margin-inline:auto}
+</style>
+<header class="nav">
+  <a class="brand" href="#top" data-go="top" aria-label="맨 위로">
+    <img src="__LOGO_NAV__" alt="" width="44" height="34"><span>노래매듭</span>
+  </a>
+  <nav aria-label="섹션">
+    <ul>
+      <li><a href="#history" data-go="history">연혁</a></li>
+      <li><a href="#plan" data-go="plan">계획</a></li>
+      <li><a href="#support" data-go="support">지원</a></li>
+      <li><a href="#videos" data-go="videos">영상</a></li>
+      <li><a href="#apply" data-go="apply">신청</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;padding:64px 0 36px;text-align:center}
+.hero .logo{flex:1;display:grid;place-items:center;min-height:0}
+.hero img{display:block;width:min(88vw,50svh*1.285,780px);height:auto;filter:drop-shadow(0 0 40px rgba(255,225,77,.12))}
+.hero h1{font-size:clamp(52px,13vw,104px);line-height:1;margin:0 0 12px;text-shadow:4px 4px 0 var(--pink)}
+.hero p.lead{font-size:clamp(18px,3.4vw,22px);margin-inline:auto;max-width:28ch;line-height:1.55}
+</style>
+<section class="hero" id="hero">
+  <div class="logo"><img src="__LOGO__" alt="SONG KNOT 로고" width="766" height="596"></div>
+  <div class="wrap">
+    <h1>노래매듭</h1>
+    <p class="lead"><span class="since">SINCE 1991</span><br>국민대 창의공대 밴드</p>
+  </div>
+</section>
+
+<style>
+.sec{padding:72px 0;scroll-margin-top:60px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:28px}
+.sec-head .no{font-family:var(--f-d);font-size:20px;color:var(--pink)}
+.sec-head h2{font-size:clamp(36px,9vw,58px);line-height:1.1}
+.tag{font-size:13px;color:var(--ink);background:var(--yellow);padding:1px 9px;border-radius:999px}
+.card{background:rgba(8,8,12,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.card h3{font-size:23px;margin-bottom:6px}
+.card p,.card li{color:#e2ded6}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tl li{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start;padding:16px 20px}
+.tl .yr{font-family:var(--f-d);font-size:28px;color:var(--pink);line-height:1.25}
+.tl h3{font-size:19px;line-height:1.35}.tl p{font-size:15.5px;line-height:1.55}
+@media (max-width:700px){.card,.vbtn{background:rgba(8,8,12,.52);backdrop-filter:none;-webkit-backdrop-filter:none}.card p,.card li{text-shadow:0 1px 3px rgba(0,0,0,.7)}}
+</style>
+<div class="hz" aria-hidden="true"></div>
+<section class="sec" id="history">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">01</span><h2>활동 연혁</h2></div>
+    <ol class="tl">
+      <li class="card"><span class="yr">2026</span><div><h3>창립제, 제45회 정기공연, 겨울공연</h3><p>9월 창립제 영상 30개, 정기공연 28개, 겨울공연 32개입니다.</p></div></li>
+      <li class="card"><span class="yr">2025</span><div><h3>창립제, 제44회 정기공연, 겨울공연</h3><p>공연을 세 번 했고, 영상은 공연마다 13개입니다.</p></div></li>
+      <li class="card"><span class="yr">2024</span><div><h3>창립제와 제43회 정기공연</h3><p>창립제 영상 14개, 정기공연 영상 15개를 남겼습니다.</p></div></li>
+      <li class="card"><span class="yr">2023</span><div><h3>창립제</h3><p>인스타그램 하이라이트에 2023 창립제 기록이 있습니다.</p></div></li>
+      <li class="card"><span class="yr">2022</span><div><h3>제41회 정기공연</h3><p>정기공연 영상 13개가 채널에 정리되어 있습니다.</p></div></li>
+      <li class="card"><span class="yr">2019</span><div><h3>제40회 창립제</h3><p>창립제 무대를 영상 6개로 남겼습니다.</p></div></li>
+      <li class="card"><span class="yr">2018</span><div><h3>제39회 창립제</h3><p>유튜브 채널에 올라온 가장 오래된 공연 기록입니다.</p></div></li>
+      <li class="card"><span class="yr">1991</span><div><h3>노래매듭 시작</h3><p>국민대학교 창의공과대학 밴드동아리가 만들어졌습니다.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:620px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.q{display:inline-block;font-family:var(--f-d);font-size:15px;padding:2px 12px;border-radius:999px;margin-bottom:10px;color:var(--ink)}
+.q.a{background:var(--pink)}.q.b{background:var(--yellow)}.q.c{background:var(--paper)}.q.d{background:var(--mute)}
+</style>
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">02</span><h2>활동 계획</h2><span class="tag">예시 내용</span></div>
+    <div class="grid2">
+      <div class="card"><span class="q a">1분기</span><h3>신입 부원 모집과 입부</h3><p>입부 지원서를 받고 신입 부원과 첫 합주를 합니다.</p></div>
+      <div class="card"><span class="q b">2분기</span><h3>제46회 정기공연 준비</h3><p>합주하며 정기공연을 준비하고, 무대는 영상으로 남깁니다.</p></div>
+      <div class="card"><span class="q c">3분기</span><h3>창립제</h3><p>9월 창립제를 준비하고, 팀별 공연 영상을 유튜브에 올립니다.</p></div>
+      <div class="card"><span class="q d">4분기</span><h3>겨울공연</h3><p>겨울공연을 하고, 공연 영상을 재생목록에 정리합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sup{display:grid;gap:14px}
+.sup ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.pair{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pair span{font-family:var(--f-d);font-size:15px;padding:3px 12px;border:1.5px solid var(--pink);border-radius:999px}
+</style>
+<section class="sec" id="support">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">03</span><h2>지원과 연습</h2><span class="tag">예시 내용</span></div>
+    <div class="sup">
+      <div class="card"><h3>지원비</h3>
+        <ul>
+          <li>스틱, 기타 줄, 케이블 같은 소모품은 학기당 ○○만 원까지 지원합니다.</li>
+          <li>합주실 대관비 일부를 부에서 부담합니다.</li>
+          <li>공연과 영상 촬영에 드는 비용은 공연 때마다 따로 편성합니다.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>연습</h3>
+        <ul>
+          <li>정기 합주는 주 2회, ○요일과 ○요일 저녁에 합니다.</li>
+          <li>파트 연습은 합주실 예약표로 자유롭게 잡습니다.</li>
+          <li>공연 두 주 전부터는 전체 리허설을 추가합니다.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>멘토 멘티</h3>
+        <p>신입 부원 한 명에게 같은 파트 선배 한 명이 붙습니다. 첫 학기 동안 악기 세팅과 합주 방법을 알려 줍니다.</p>
+        <div class="pair" aria-label="멘토 멘티 파트"><span>보컬</span><span>기타</span><span>베이스</span><span>드럼</span><span>키보드</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--ink2);border:1.5px solid var(--line);display:grid;place-items:center;text-align:center}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .ph{padding:20px;display:grid;gap:10px;justify-items:center}
+.player .ph b{font-family:var(--f-d);font-weight:400;font-size:24px}
+.player .ph span{color:var(--mute);font-size:15px}
+.play{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-d);font-size:19px;background:var(--pink);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;box-shadow:0 5px 0 #a3126a}
+.play:hover{transform:translateY(1px);box-shadow:0 4px 0 #a3126a}
+.vlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:620px){.vlist{grid-template-columns:minmax(0,1fr)}}
+.vbtn{font:inherit;text-align:left;color:inherit;background:rgba(8,8,12,.8);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;cursor:pointer;transition:border-color .2s,background .2s}
+.vbtn:hover{border-color:var(--mute)}
+.vbtn[aria-pressed="true"]{border-color:var(--pink);background:rgba(248,40,160,.16)}
+.vbtn b{display:block;font-family:var(--f-d);font-weight:400;font-size:18px}
+.vbtn small{color:var(--mute);font-size:14px}
+.chlink{margin-top:16px}
+.player .poster{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
+.player .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.player .poster .pb{position:relative;width:64px;height:64px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 5px 0 #a3126a}
+.player .poster .pb svg{width:26px;fill:#fff;margin-left:4px}
+.player .poster .tt{position:absolute;left:14px;right:14px;bottom:12px;text-align:left;font-family:var(--f-d);font-size:clamp(17px,4.6vw,24px);text-shadow:0 2px 8px #000}
+.vbtn{display:block;width:100%}
+</style>
+<section class="sec" id="videos">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">04</span><h2>지난 공연 영상</h2></div>
+    <div class="player" id="player" aria-live="polite"></div>
+    <div class="vlist" id="vlist"></div>
+    <a class="play chlink" href="https://www.youtube.com/@%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%85%B8%EB%9E%98%EB%A7%A4%EB%93%AD" target="_blank" rel="noopener">▶ 유튜브에서 전체 영상 보기</a>
+  </div>
+</section>
+
+<style>
+.ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:620px){.ap-grid{grid-template-columns:minmax(0,1fr)}}
+.ap-grid ul,.ap-grid ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.ap-act{margin-top:18px}
+.ap-btn{display:inline-block;font-family:var(--f-d);font-size:21px;color:#fff;background:var(--pink);text-decoration:none;padding:13px 28px;border-radius:999px;box-shadow:0 5px 0 #a3126a}
+.ap-btn:hover{transform:translateY(1px);box-shadow:0 4px 0 #a3126a}
+.ap-links{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ap-links a{display:inline-block;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;background:rgba(8,8,12,.6)}
+.ap-links a:hover{border-color:var(--pink)}
+</style>
+<section class="sec" id="apply">
+  <div class="wrap">
+    <div class="sec-head"><span class="no">05</span><h2>신입 부원 신청</h2><span class="tag">예시 내용</span></div>
+    <div class="ap-grid">
+      <div class="card"><h3>모집 안내</h3>
+        <ul>
+          <li>모집 기간은 <span style="white-space:nowrap">○월 ○일</span>~<span style="white-space:nowrap">○월 ○일</span>입니다.</li>
+          <li>보컬, 기타, 베이스, 드럼, 키보드를 모집합니다.</li>
+          <li>악기를 처음 잡아 본 사람도 지원할 수 있습니다.</li>
+          <li>신청 후 면담 일정은 적어 준 연락처로 알려 드립니다.</li>
+        </ul>
+      </div>
+      <div class="card"><h3>신청서에 적는 내용</h3>
+        <ol>
+          <li>이름, 학과와 학번</li>
+          <li>연락처</li>
+          <li>희망 파트와 악기 경험</li>
+          <li>지원 동기, 해 보고 싶은 곡</li>
+        </ol>
+      </div>
+    </div>
+    <div class="ap-act"><a class="ap-btn" id="apbtn" href="#" target="_blank" rel="noopener">입부 지원서 작성하기 ↗</a></div>
+    <ul class="ap-links" aria-label="노래매듭 소통 창구">
+      <li><a href="https://forms.gle/3hVVuRx2ezfMF9287" target="_blank" rel="noopener">노래매듭 소리함 ↗</a></li>
+      <li><a href="https://open.kakao.com/o/sen9BPii" target="_blank" rel="noopener">1:1 익명 소통방 ↗</a></li>
+      <li><a href="https://www.instagram.com/kmu_songknot/" target="_blank" rel="noopener">인스타그램 ↗</a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.foot{padding:88px 0 120px}
+.foot h2{font-size:clamp(34px,8vw,52px);margin-bottom:10px}
+.foot p{color:#e2ded6;max-width:34ch}
+.foot .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.foot .cta a{font-family:var(--f-d);color:#fff;background:var(--pink);text-decoration:none;padding:10px 20px;border-radius:999px;box-shadow:0 4px 0 #a3126a}
+.foot .contact{margin-top:18px;font-size:15px;color:var(--mute)}
+</style>
+<div class="hz" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="wrap">
+    <h2>같이 합주할 분,<br>연락 주세요</h2>
+    <p>악기를 처음 해 봐도 지원할 수 있습니다. 같은 파트 선배가 알려 줍니다.</p>
+    <p class="cta"><a href="https://www.instagram.com/kmu_songknot/" target="_blank" rel="noopener">인스타그램 @kmu_songknot ↗</a><a href="https://www.youtube.com/@%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%85%B8%EB%9E%98%EB%A7%A4%EB%93%AD" target="_blank" rel="noopener">유튜브 ↗</a></p>
+    <p class="contact">영상 관련 문의는 인스타그램 DM으로 받습니다.</p>
+  </div>
+</footer>
+</main>
+
+<style>
+/* ===== 새 로고에 맞춘 각진 배지 스킨: 흑백 + 노랑 포인트 ===== */
+body{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1'%3E%3Cpath d='M28 1 55 16v31L28 62 1 47V16ZM28 62v34M1 47v34M55 47v34'/%3E%3C/g%3E%3C/svg%3E")}
+.hz{height:12px;background:repeating-linear-gradient(135deg,var(--yellow) 0 14px,var(--ink) 14px 28px);position:relative;z-index:1}
+.hero h1{text-shadow:4px 4px 0 var(--pink);letter-spacing:.02em}
+.hero .since{display:inline-block;background:var(--yellow);color:var(--ink);font-family:var(--f-d);padding:0 14px;margin-bottom:8px;transform:skewX(-8deg);letter-spacing:.06em}
+.hero p.lead{font-weight:600}
+.nav{background:rgba(10,10,11,.9);border-bottom:1px solid var(--line)}
+.nav ul a{border-radius:0;border-bottom:3px solid transparent;padding:8px 11px 5px}
+.nav ul a:hover{background:none;color:var(--paper);border-bottom-color:var(--pink)}
+.sec-head .no{color:var(--ink);background:var(--pink);padding:0 8px;font-size:18px;transform:skewX(-8deg);align-self:center}
+.sec-head h2{letter-spacing:.01em}
+.tag{border-radius:0;transform:skewX(-8deg);padding:1px 10px;font-weight:600}
+.card,.vbtn,.ap-links a{border:0;border-left:3px solid var(--pink);border-radius:0;background:rgba(21,21,24,.94);backdrop-filter:none;-webkit-backdrop-filter:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.card h3{letter-spacing:.01em}
+.tl .yr{color:var(--pink)}
+.q{border-radius:0;transform:skewX(-8deg);font-weight:600}
+.pair span{border-radius:0;border-width:0 0 0 3px;background:var(--ink2);padding:4px 14px}
+.player{border-radius:0;border:0;border-left:3px solid var(--pink);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.vbtn{padding:10px 14px 10px 14px}
+.vbtn:hover{background:#1d1d21}
+.vbtn[aria-pressed="true"]{border-left-color:#fff;background:#26260f}
+.vbtn small{color:var(--mute)}
+.play,.ap-btn,.foot .cta a{border-radius:0;color:var(--ink);background:var(--pink);box-shadow:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));font-weight:400}
+.play:hover,.ap-btn:hover,.foot .cta a:hover{transform:none;background:#fff;box-shadow:none}
+.ap-links a{padding:7px 16px;background:rgba(21,21,24,.94)}
+.ap-links a:hover{background:#1d1d21;border-left-color:#fff}
+.player .poster .pb{border-radius:0;box-shadow:none;background:var(--pink);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.player .poster .pb svg{fill:var(--ink)}
+.player .poster img{opacity:.5}
+.foot h2{letter-spacing:.01em}
+@media (max-width:700px){.card,.vbtn{background:rgba(21,21,24,.94)}.card p,.card li{text-shadow:none}}
+</style>
+<script src="__THREE__"></script>
+<script>
+(function(){
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 메뉴 이동 ---------- */
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const id=a.dataset.go;
+  if(id==='top'){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  const t=document.getElementById(id);
+  if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}));
+
+/* ---------- 영상 ----------
+   url에는 유튜브 주소나 11글자 영상 ID를 그대로 넣으면 됩니다.
+   EMBED가 true이면 카드를 눌렀을 때 페이지 안에서 재생, false이면 유튜브가 새 탭으로 열립니다. */
+const EMBED=false;
+const VIDEOS=[
+  {url:'AkL-Ovm8Hjk',title:'극아타 · 흔들리는시간속에',meta:'창립제 · 화려한복귀 · 2026.09.19'},
+  {url:'QoDOq8FD7Yg',title:'쏜애플 · 빨간피터',meta:'창립제 · 화려한복귀 · 2026.09.19'},
+  {url:'O8-adNHm2Ds',title:'드래곤포니 · NotOut',meta:'창립제 · 화려한복귀 · 2026.09.19'},
+  {url:'tV5HGNBnjxc',title:'윤마치 · 초록',meta:'창립제 · 프리즘 · 2026.09.19'},
+  {url:'tRzgJ4JiCh4',title:'정우 · 클라우드 쿠쿠랜드',meta:'창립제 · 프리즘 · 2026.09.19'},
+  {url:'J3MWtGqhRHw',title:'터치드 · Stand Up',meta:'창립제 · 오딨세우스 · 2026.09.19'},
+  {url:'Qt1z1WErlNY',title:'행로난 · 오디세이',meta:'창립제 · 오딨세우스 · 2026.09.19'},
+  {url:'N5K3w6UFDXY',title:'미쿠 · World is Mine',meta:'창립제 · 리듬세상 · 2026.09.19'},
+  {url:'OUxCg4PBBP8',title:'스즈마야 하루하의 우울 · God Knows',meta:'창립제 · 리듬세상 · 2026.09.19'},
+  {url:'lQ0iLKuTgo8',title:'Boys like Girls · The Great Escape',meta:'창립제 · 윤성,춤춰라 · 2026.09.19'},
+  {url:'pieHXPb3z2E',title:'Vaundy · 전전전세',meta:'창립제 · 윤성,춤춰라 · 2026.09.19'},
+  {url:'ZprgCcBmxIw',title:'터치드 · 반딧불이',meta:'창립제 · 태기낮(태경아기타낮춰) · 2026.09.19'},
+];
+function ytId(x){x=String(x||'').trim();if(/^[\w-]{11}$/.test(x))return x;const m=x.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live|v)\/)([\w-]{11})/);return m?m[1]:''}
+const VS=VIDEOS.map(v=>({id:ytId(v.url),title:v.title,meta:v.meta}));
+const player=document.getElementById('player'),vlist=document.getElementById('vlist');
+function show(i){
+  const v=VS[i];
+  vlist.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+  player.textContent='';
+  const b=document.createElement('button');b.type='button';b.className='poster';b.setAttribute('aria-label',v.title+' 재생');
+  const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.onerror=()=>im.remove();im.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+  b.appendChild(im);
+  b.insertAdjacentHTML('beforeend','<span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12Z"/></svg></span><span class="tt"></span>');
+  b.querySelector('.tt').textContent=v.title;
+  b.addEventListener('click',()=>{
+    if(!EMBED){window.open('https://www.youtube.com/watch?v='+encodeURIComponent(v.id),'_blank','noopener');return}
+    const f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?rel=0&autoplay=1';
+    f.title=v.title;f.allowFullscreen=true;
+    f.allow='autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    player.textContent='';player.appendChild(f);
+  });
+  player.appendChild(b);
+}
+VS.forEach((v,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='vbtn';
+  b.innerHTML='<b></b><small></small>';
+  b.querySelector('b').textContent=v.title;b.querySelector('small').textContent=v.meta;
+  b.addEventListener('click',()=>show(i));
+  vlist.appendChild(b);
+});
+show(0);
+
+/* ---------- 신청 폼 ---------- */
+const FORM_URL='https://forms.gle/WfZD3PoSmbRE3t7r9';
+document.getElementById('apbtn').href=FORM_URL;
+
+/* ---------- 상단바: 내리면 숨고, 올리면 나타난다 ---------- */
+(function(){const nav=document.querySelector('.nav');let last=scrollY,tick=false;
+  function upd(){const y=scrollY,dy=y-last;if(y<80||dy<-6)nav.classList.remove('hide');else if(dy>6)nav.classList.add('hide');if(Math.abs(dy)>6||y<80)last=y;tick=false}
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true})})();
+
+/* ---------- 3D 점토 매듭과 리본 ---------- */
+if(!window.THREE)return;
+const cv=document.getElementById('bg');
+let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.hidden=true;return}
+R.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
+R.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const FOV=30,cam=new THREE.PerspectiveCamera(FOV,1,10,8000);
+const srgb=h=>new THREE.Color(h).convertSRGBToLinear();
+const PINK=srgb('#ece9e1'),WHITE=srgb('#ffe14d'),YEL=srgb('#ffe14d');
+
+scene.add(new THREE.HemisphereLight(srgb('#f4f2ee'),srgb('#2a2a33'),1.0));
+const key=new THREE.DirectionalLight(srgb('#fff4ea'),1.0);key.position.set(-400,600,800);scene.add(key);
+const rim=new THREE.DirectionalLight(srgb('#8fb0ff'),0.55);rim.position.set(600,-300,-500);scene.add(rim);
+const pl=new THREE.PointLight(srgb('#fff0c0'),0.6,0,1);pl.position.set(0,0,340);scene.add(pl);
+
+/* 점토 표면: 손으로 주무른 듯한 아주 약한 요철 */
+function noiseTex(n,rx,ry){
+  const c=document.createElement('canvas');c.width=c.height=n;
+  const x=c.getContext('2d'),d=x.createImageData(n,n);
+  for(let i=0;i<n*n;i++){const v=120+Math.random()*90;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}
+  x.putImageData(d,0,0);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t;
+}
+const clay=(color,bump,rough)=>new THREE.MeshPhysicalMaterial({color,roughness:rough==null?0.62:rough,metalness:0,clearcoat:0.35,clearcoatRoughness:0.55,bumpMap:bump,bumpScale:0.9,side:THREE.DoubleSide});
+
+/* 머리 매듭: 굵고 매끈한 세잎 매듭 */
+const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(34,15.5,320,32,2,3),clay(PINK,noiseTex(32,18,4)));
+knot.scale.set(1,1,0.88);
+const tilt=new THREE.Group();tilt.add(knot);
+const head=new THREE.Group();head.add(tilt);scene.add(head);
+
+/* 별: 로고의 별을 말랑하게 부풀린 점토 별 */
+function starGeo(){
+  const sh=new THREE.Shape(),n=5,Ro=1,Ri=0.46;
+  for(let i=0;i<n*2;i++){
+    const r=i%2?Ri:Ro,a=-Math.PI/2+i*Math.PI/n;
+    i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r);
+  }
+  sh.closePath();
+  const g=new THREE.ExtrudeGeometry(sh,{depth:0.22,bevelEnabled:true,bevelThickness:0.2,bevelSize:0.17,bevelSegments:6});
+  g.center();return g;
+}
+const SG=starGeo(),starTex=noiseTex(32,2,2);
+const matW=clay(WHITE,starTex,0.7),matY=clay(YEL,starTex,0.7),matP=clay(PINK,starTex,0.7);
+const orbit=[];
+[[1.0,matW,0.0],[0.7,matY,2.1],[0.55,matW,4.2]].forEach(o=>{
+  const m=new THREE.Mesh(SG,o[1]);head.add(m);orbit.push({m,s:o[0],ph:o[2]});
+});
+
+/* 리본 */
+let W,H,u,camZ,docH,y0,y1,N,pts=[],ribbon=null,deco=[];
+const ribbonMat=new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.6,metalness:0,clearcoat:0.35,clearcoatRoughness:0.55,bumpMap:noiseTex(32,1,1),bumpScale:0.8,side:THREE.DoubleSide});
+const M=28;
+
+function buildPath(){
+  W=innerWidth;H=innerHeight;
+  u=clamp(Math.min(W,H)/700,0.7,1.2);
+  camZ=(H/2)/Math.tan(FOV/2*Math.PI/180);
+  cam.aspect=W/H;cam.position.z=camZ;cam.updateProjectionMatrix();
+  R.setSize(W,H,false);
+  docH=document.documentElement.scrollHeight;
+  y0=H*0.77;y1=Math.max(y0+400,docH-H*0.58);
+  N=Math.max(24,Math.ceil((y1-y0)/22));
+  const A=W<700?W*0.4:clamp(W/2-110,W*0.3,560),lam=Math.max(820,A*3.8);
+  pts=[];
+  for(let i=0;i<=N;i++){
+    const py=y0+(y1-y0)*i/N,env=sm(0,H*0.9,py-y0),ph=(py-y0)/lam*Math.PI*2;
+    pts.push(new THREE.Vector3(A*env*Math.sin(ph+0.6),-py,150*env*Math.sin(ph*0.7+1.2)));
+  }
+  buildRibbon();buildDeco();
+}
+function buildRibbon(){
+  if(ribbon){scene.remove(ribbon);ribbon.geometry.dispose()}
+  const V=M+1,rows=N+1;
+  const pos=new Float32Array(rows*V*3),uv=new Float32Array(rows*V*2),col=new Float32Array(rows*V*3);
+  const a0=25*u,b0=5.5*u;
+  const T=new THREE.Vector3(),B=new THREE.Vector3(),Nn=new THREE.Vector3(),ref=new THREE.Vector3(0,0,1);
+  for(let i=0;i<rows;i++){
+    const p=pts[i],pa=pts[Math.max(0,i-1)],pb=pts[Math.min(N,i+1)];
+    T.subVectors(pb,pa).normalize();
+    B.crossVectors(T,ref).normalize();
+    Nn.crossVectors(B,T).normalize();
+    const th=i*0.045+0.75*Math.sin(i*0.1),c=Math.cos(th),s=Math.sin(th);
+    for(let j=0;j<=M;j++){
+      const ph=j/M*Math.PI*2,cp=Math.cos(ph),sp=Math.sin(ph);
+      const ex=Math.sign(cp)*Math.pow(Math.abs(cp),0.5),ey=Math.sign(sp)*Math.pow(Math.abs(sp),0.5);
+      const lump=1+0.02*Math.sin(i*0.23+ph*3);
+      const lx=ex*a0*lump,ly=ey*b0*lump,bx=lx*c-ly*s,by=lx*s+ly*c;
+      const k=(i*V+j)*3;
+      pos[k]=p.x+B.x*bx+Nn.x*by;pos[k+1]=p.y+B.y*bx+Nn.y*by;pos[k+2]=p.z+B.z*bx+Nn.z*by;
+      /* 가운데는 핑크, 가장자리 파이핑은 흰색 */
+      const edge=sm(0.78,0.93,Math.abs(cp));
+      col[k]=lerp(PINK.r,WHITE.r,edge);col[k+1]=lerp(PINK.g,WHITE.g,edge);col[k+2]=lerp(PINK.b,WHITE.b,edge);
+      uv[(i*V+j)*2]=i/6;uv[(i*V+j)*2+1]=j/M*2;
+    }
+  }
+  const idx=new Uint32Array(N*M*6);let q=0;
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){
+    const a=i*V+j,b=a+V,c=a+1,d=b+1;
+    idx[q++]=a;idx[q++]=b;idx[q++]=c;idx[q++]=c;idx[q++]=b;idx[q++]=d;
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  g.setIndex(new THREE.BufferAttribute(idx,1));
+  g.computeVertexNormals();
+  g.setDrawRange(0,0);
+  ribbon=new THREE.Mesh(g,ribbonMat);ribbon.frustumCulled=false;scene.add(ribbon);
+}
+/* 리본 곁에 놓인 별: 매듭이 지나가면 통통 튀며 나타난다 */
+function buildDeco(){
+  deco.forEach(d=>scene.remove(d.m));deco=[];
+  const mats=[matW,matY,matP,matW];
+  const gap=Math.round(Math.max(520,H*0.9)/((y1-y0)/N));
+  for(let i=Math.round(gap*0.7),k=0;i<N-4;i+=gap,k++){
+    const p=pts[i],side=k%2?1:-1;
+    const m=new THREE.Mesh(SG,mats[k%4]);
+    const off=(70+30*(k%3))*u;
+    m.position.set(p.x+side*(W<700?off*0.7:off*1.6),p.y,p.z+30);
+    m.userData={i,base:(20+8*(k%3))*u,ph:k*1.7,rot:(k%2?1:-1)};
+    m.scale.setScalar(0.001);m.rotation.z=k*0.6;scene.add(m);deco.push({m});
+  }
+}
+
+/* 입력 */
+let tx=0,ty=0,vx=0,vy=0,dragging=false,lastX=0,lastY=0,rotX=0.35,rotY=0.4;
+const hero=document.getElementById('hero');
+addEventListener('pointermove',e=>{
+  tx=e.clientX/innerWidth-0.5;ty=e.clientY/innerHeight-0.5;
+  pl.position.x=e.clientX-innerWidth/2;
+  if(dragging&&!reduce){vy+=(e.clientX-lastX)*0.006;vx+=(e.clientY-lastY)*0.006}
+  lastX=e.clientX;lastY=e.clientY;
+},{passive:true});
+addEventListener('pointerup',()=>dragging=false);
+addEventListener('pointercancel',()=>dragging=false);
+
+let rt=0;
+const rebuild=()=>{clearTimeout(rt);rt=setTimeout(buildPath,150)};
+addEventListener('resize',rebuild);
+if('ResizeObserver' in window)new ResizeObserver(rebuild).observe(document.body);
+buildPath();
+
+let hp=scrollY+innerHeight*0.42,last=performance.now(),clock=0;
+function draw(now,dt){
+  clock+=dt;
+  const sy=scrollY,target=sy+H*0.42;
+  hp+=(target-hp)*(reduce?1:1-Math.pow(0.001,dt));
+  const f=(clamp(hp,y0,y1)-y0)/(y1-y0),idx=f*N,i0=Math.min(N-1,Math.floor(idx)),fr=idx-i0;
+  ribbon.geometry.setDrawRange(0,Math.max(0,Math.floor(idx))*M*6);
+  const a=pts[i0],b=pts[i0+1];
+  head.position.set(lerp(a.x,b.x,fr),lerp(a.y,b.y,fr),lerp(a.z,b.z,fr));
+  const hs=sm(H*0.3,H*1.2,sy),ramp=sm(H*0.2,H*0.6,sy),s=u*lerp(1.5,0.8,hs)*ramp*(1+0.5*sm(0.9,1,f));
+  head.visible=ramp>0.002;head.scale.setScalar(Math.max(0.0001,s));
+  /* 매듭 주위를 도는 별: 처음에는 크게 돌고 내려오면 매듭에 바짝 붙는다 */
+  orbit.forEach((o,k)=>{
+    const ang=clock*(0.7+k*0.25)+o.ph,rad=lerp(78+k*10,64+k*6,hs);
+    o.m.position.set(Math.cos(ang)*rad,Math.sin(ang*0.8)*rad*0.8,Math.sin(ang)*18);
+    o.m.scale.setScalar(o.s*lerp(20,17,hs));
+    o.m.rotation.set(0.2+Math.sin(ang)*0.25,Math.sin(ang*0.7)*0.7,Math.sin(ang*0.9)*0.5);
+  });
+  deco.forEach(d=>{
+    const ud=d.m.userData,reach=sm(ud.i-14,ud.i+4,idx);
+    const pop=reach<1?1+0.25*Math.sin(reach*Math.PI):1;
+    d.m.scale.setScalar(Math.max(0.001,ud.base*reach*pop));
+    d.m.rotation.y=Math.sin(clock*0.8+ud.ph)*0.7*ud.rot;d.m.rotation.x=0.2+Math.sin(clock*0.9+ud.ph)*0.2;
+    d.m.position.y=pts[ud.i].y+Math.sin(clock*1.1+ud.ph)*5;
+  });
+  if(!reduce){
+    rotY+=dt*0.5+vy;rotX+=vx;
+    const k=Math.pow(0.03,dt);vx*=k;vy*=k;
+    tilt.rotation.x=lerp(tilt.rotation.x,ty*0.7,0.08);
+    tilt.rotation.z=lerp(tilt.rotation.z,-tx*0.5,0.08);
+  }
+  knot.rotation.set(rotX,rotY,0);
+  cam.position.y=-(sy+H/2);
+  pl.position.y=cam.position.y;
+  R.render(scene,cam);
+}
+window.__draw=(dt)=>draw(performance.now(),dt);
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!window.__stop&&!document.hidden)draw(now,dt);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
