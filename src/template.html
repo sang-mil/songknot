@@ -4,208 +4,314 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>밴드부 노래매듭</title>
-<meta name="claude:search" content="밴드부 노래매듭(SONG KNOT)의 소개 페이지. 검은 배경에 육각 배지 로고를 쓰고, 스크롤하면 점토 질감의 매듭과 리본이 화면을 따라 내려온다. 활동 연혁, 활동 계획, 지원비·연습·멘토 멘티, 공연 영상 섹션이 있는 펑크 느낌의 동아리 홍보 페이지.">
+<meta name="description" content="국민대학교 창의공과대학 밴드동아리 노래매듭(SONG KNOT). 1991년부터 이어 온 연혁, 활동 계획, 지원과 연습, 공연 영상, 신입 부원 신청.">
+<meta name="claude:search" content="밴드부 노래매듭(SONG KNOT)의 소개 페이지. 검정 바탕에 흰색과 노랑 큰 글씨, 번호 붙은 전체 화면 메뉴, 공연 일정표 같은 연혁, 가로로 넘기는 분기 계획, 플레이어형 공연 영상 목록, 스크롤을 따라 섹션마다 매듭을 짓고 지원서 버튼에 꽂히는 노란 기타 케이블, 티켓 모양 신청 카드로 구성된 동아리 홍보 페이지.">
+<script>document.documentElement.className+=' js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* 레이아웃: 고정 WebGL 캔버스(리본) 위로 한 줄 본문이 흐르고, 리본은 좌우 여백을 오가며 스크롤을 따라 내려온다 */
-:root{--ink:#0a0a0b;--ink2:#17171a;--paper:#f4f2ee;--mute:#a9a8a4;--pink:#ffe14d;--yellow:#ffe14d;--line:rgba(244,242,238,.16);
---f-d:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-b:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color-scheme:dark}
+:root{--ink:#0a0a0b;--ink2:#151517;--paper:#f4f2ee;--mute:#a9a8a4;--yellow:#ffe14d;--line:rgba(244,242,238,.2);
+--f-d:'Anton','Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-k:'Black Han Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--f-b:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.7 var(--f-b);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
-h1,h2,h3{font-family:var(--f-d);font-weight:400;margin:0;text-wrap:balance}
-p{margin:0}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.04' stroke-width='1'%3E%3Cpath d='M28 1 55 16v31L28 62 1 47V16ZM28 62v34M1 47v34M55 47v34'/%3E%3C/g%3E%3C/svg%3E");color:var(--paper);font:17px/1.7 var(--f-b);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--f-k);font-weight:400;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== 상단바 + 전체 화면 번호 메뉴 ===== */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;height:54px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(10,10,11,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .3s ease}
+.top.hide{transform:translateY(-101%)}.top:focus-within{transform:none}
+body.lock .top{transform:none;background:var(--ink)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:30px;width:auto;display:block}
+.inl{display:none;gap:26px;list-style:none;margin:0;padding:0;font-size:14.5px;letter-spacing:.04em}
+.inl a{text-decoration:none;color:var(--mute);padding:6px 0;border-bottom:2px solid transparent}
+.inl a:hover{color:var(--paper);border-bottom-color:var(--yellow)}
+.inl i{font:normal 12px var(--f-d);color:var(--yellow);margin-right:6px;letter-spacing:.08em}
+.mbtn{display:inline-flex;align-items:center;gap:9px;background:none;border:1.5px solid var(--paper);padding:5px 12px 4px;font:16px/1.2 var(--f-d);letter-spacing:.14em;cursor:pointer}
+.mbtn:hover{background:var(--paper);color:var(--ink)}
+.mbtn .bars{width:16px;height:10px;border-block:2px solid currentColor;position:relative}
+.mbtn .bars::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:currentColor}
+@media (min-width:900px){.top{height:60px;padding:0 28px}.brand img{height:34px}.inl{display:flex}.mbtn{display:none}}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--ink);padding:74px 18px 26px;display:flex;flex-direction:column;justify-content:space-between;transform:translateY(-100%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s .5s;overflow-y:auto}
+.sheet.open{transform:none;visibility:visible;transition-delay:0s}
+.sheet ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sheet ol a{display:grid;grid-template-columns:46px 1fr auto;align-items:baseline;gap:8px;padding:clamp(12px,3.4svh,34px) 0 clamp(10px,3svh,30px);border-bottom:1px solid var(--line);text-decoration:none;font:clamp(44px,13vw,84px)/1.05 var(--f-k)}
+.sheet ol a b{font:400 18px var(--f-d);color:var(--yellow);letter-spacing:.06em}
+.sheet ol a small{font:600 12px var(--f-b);letter-spacing:.16em;color:var(--mute)}
+.sheet ol a:hover,.sheet ol a:focus-visible{color:var(--yellow);padding-left:10px}
+.sheet ol a{transition:color .2s,padding .25s}
+.sheet .sm{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mute)}
+.sheet .sm a{color:var(--paper)}
+
+/* ===== 첫 화면 ===== */
+.hero{position:relative;min-height:100svh;padding-top:54px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero .num{position:absolute;left:50%;top:44%;z-index:-1;font:min(66vw,620px)/1 var(--f-d);color:transparent;-webkit-text-stroke:1.5px rgba(244,242,238,.12);transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:.02em}
+.hero .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4svh,22px);padding:10px 16px 0;text-align:center}
+.hero .stage img{display:block;width:min(84vw,38svh*1.285,600px);height:auto;filter:drop-shadow(0 0 46px rgba(255,225,77,.16));animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(46px,12vw,92px);line-height:1;letter-spacing:.02em}
+.hero .sub{font-weight:600;font-size:clamp(16px,3.2vw,20px);letter-spacing:.04em}
+.hero .sub b{display:inline-block;background:var(--yellow);color:var(--ink);font:400 clamp(15px,3vw,19px)/1.5 var(--f-d);letter-spacing:.14em;padding:0 12px;margin-right:8px;transform:skewX(-8deg)}
+.tapes{position:relative;height:118px;margin-top:18px}
+.tape{position:absolute;left:-6%;right:-6%;overflow:hidden;white-space:nowrap;font:20px/1 var(--f-d);letter-spacing:.14em;padding:11px 0 9px}
+.tape.y{top:52px;background:var(--yellow);color:var(--ink);transform:rotate(-2.2deg);z-index:2}
+.tape.w{top:20px;background:var(--paper);color:var(--ink);transform:rotate(1.6deg);z-index:1}
+.tape span{display:inline-block;animation:run 26s linear infinite}
+.tape.w span{animation-direction:reverse;animation-duration:34s}
+.tape i{font-style:normal;margin:0 .9em}
+@keyframes run{to{transform:translateX(-50%)}}
+.cue{position:absolute;right:16px;top:70px;font:600 11px var(--f-b);letter-spacing:.2em;writing-mode:vertical-rl;color:var(--mute)}
+
+/* ===== 섹션 공통 ===== */
+.sec{padding:84px 0 24px;scroll-margin-top:50px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;border-bottom:3px solid var(--paper);padding-bottom:10px}
+.sh h2{font-size:clamp(52px,15vw,120px);line-height:.95;letter-spacing:-.01em}
+.sh .no{display:block;font:20px/1 var(--f-d);color:var(--yellow);letter-spacing:.1em;margin-bottom:8px}
+.sh .en{display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:600 12px var(--f-b);letter-spacing:.2em;color:var(--mute);text-align:right;padding-bottom:6px}
+.tag{font:600 12px var(--f-b);letter-spacing:.06em;color:var(--ink);background:var(--yellow);padding:1px 9px;transform:skewX(-8deg)}
+
+/* 01 연혁: 공연 일정표 */
+.led{list-style:none;margin:0;padding:0}
+.led li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:2px 14px;align-items:baseline;padding:18px 0 16px;border-bottom:1px solid var(--line);transition:background .2s,color .2s}
+.led .yr{grid-row:span 2;white-space:nowrap;font:44px/1 var(--f-d);color:var(--yellow);letter-spacing:.02em;transition:color .2s}
+.led h3{font-size:clamp(19px,4.6vw,26px);line-height:1.3}
+.led p{color:var(--mute);font-size:15.5px;line-height:1.55;transition:color .2s}
+.led li:first-child .yr{font-size:50px}
+.led li:last-child{border-bottom:0}
+.led li.root{margin-top:10px;border-top:3px solid var(--paper);border-bottom:3px solid var(--paper);background:var(--paper);color:var(--ink);padding-inline:14px}
+.led li.root .yr{color:var(--ink)}.led li.root p{color:#3a3a3d}
+@media (hover:hover){.led li:not(.root):hover{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 14px var(--yellow)}.led li:not(.root):hover .yr,.led li:not(.root):hover p{color:var(--ink)}}
+@media (min-width:760px){.led li{grid-template-columns:170px minmax(0,1fr) minmax(0,1fr);gap:0 28px;padding:22px 0 20px}.led .yr{grid-row:auto;font-size:64px}.led li:first-child .yr{font-size:84px}.led p{font-size:16.5px}}
+
+/* 02 계획: 포스터 카드 */
+.hint{display:flex;justify-content:flex-end;margin:12px 0 0;font:600 12px var(--f-b);letter-spacing:.18em;color:var(--mute)}
+.plan{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -16px 0;padding:6px 16px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.plan::-webkit-scrollbar{display:none}
+.plan article{scroll-snap-align:start;position:relative;min-height:280px;padding:16px 18px 20px;border:2px solid var(--paper);background:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:background .25s,color .25s}
+.plan .q{font:112px/.85 var(--f-d);color:transparent;-webkit-text-stroke:2px var(--yellow);letter-spacing:.01em}
+.plan small{font:600 12px var(--f-b);letter-spacing:.18em;color:var(--yellow);display:block;margin-bottom:6px}
+.plan h3{font-size:24px;line-height:1.25;margin-bottom:6px}
+.plan p{font-size:15.5px;line-height:1.55;color:var(--mute)}
+@media (hover:hover){.plan article:hover{background:var(--yellow);color:var(--ink)}.plan article:hover .q{-webkit-text-stroke-color:var(--ink)}.plan article:hover small,.plan article:hover p{color:var(--ink)}}
+@media (min-width:760px){.plan{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:22px 0 0;padding:0}.hint{display:none}}
+
+/* 03 지원: 펼침 목록 */
+.acc{margin-top:0}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:grid;grid-template-columns:46px 1fr 28px;align-items:baseline;gap:8px;padding:20px 0 16px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary b{font:18px var(--f-d);color:var(--yellow);letter-spacing:.06em}
+.acc summary span{font:clamp(30px,8vw,52px)/1.1 var(--f-k)}
+.acc summary::after{content:"";width:20px;height:20px;justify-self:end;align-self:center;background:linear-gradient(currentColor,currentColor) center/100% 3px no-repeat,linear-gradient(currentColor,currentColor) center/3px 100% no-repeat;transition:transform .25s}
+.acc details[open] summary::after{transform:rotate(45deg);color:var(--yellow)}
+.acc summary:hover span{color:var(--yellow)}
+.acc .body{padding:0 0 22px 54px;max-width:62ch;color:#e2ded6}
+.acc ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.pair{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pair span{font:600 14px var(--f-b);padding:3px 13px;border:1.5px solid var(--paper)}
+@media (max-width:520px){.acc .body{padding-left:0}}
+
+/* 04 영상: 플레이어 + 트랙리스트 */
+.vid{display:grid;gap:16px;margin-top:22px}
+@media (min-width:900px){.vid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start}}
+.pwrap{border:2px solid var(--paper)}
+.player{position:relative;aspect-ratio:16/9;background:var(--ink2);display:grid;place-items:center}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .poster{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
+.player .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:opacity .25s,transform .5s}
+.player .poster:hover img{opacity:.8;transform:scale(1.03)}
+.player .poster .pb{position:relative;width:68px;height:68px;background:var(--yellow);display:grid;place-items:center;transform:skewX(-8deg)}
+.player .poster .pb svg{width:26px;fill:var(--ink);margin-left:4px}
+.now{display:flex;align-items:center;gap:12px;padding:9px 12px;background:var(--yellow);color:var(--ink);min-width:0}
+.now em{flex:none;font:normal 13px/1 var(--f-d);letter-spacing:.16em}
+.now span{font-weight:600;font-size:15.5px;line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eq{flex:none;display:flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:var(--ink);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+.trk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+@media (min-width:900px){.trk{max-height:540px;overflow-y:auto;overscroll-behavior:contain;border-top:0}}
+.trk button{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;align-items:baseline;width:100%;text-align:left;padding:12px 8px 11px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s}
+.trk .n{font:18px/1.2 var(--f-d);color:var(--mute);letter-spacing:.04em}
+.trk b{display:block;font:600 16px/1.4 var(--f-b)}
+.trk small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.trk button:hover{background:var(--ink2)}
+.trk button[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
+.trk button[aria-pressed="true"] .n,.trk button[aria-pressed="true"] small{color:var(--ink)}
+.chbtn{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font:400 20px/1 var(--f-k);text-decoration:none;color:var(--ink);background:var(--yellow);padding:14px 24px;transition:background .2s,transform .2s}
+.chbtn:hover{background:var(--paper);transform:translateX(4px)}
+
+/* 05 신청: 티켓 */
+.ticket{position:relative;display:grid;margin-top:26px;background:var(--yellow);color:var(--ink);--bg:var(--ink)}
+.ticket .main{padding:24px 22px 22px}
+.ticket .adm{display:flex;justify-content:space-between;align-items:center;font:15px/1 var(--f-d);letter-spacing:.22em;margin-bottom:16px}
+.ticket .adm .tag{background:var(--ink);color:var(--yellow)}
+.ticket h3{font-size:clamp(38px,10vw,64px);line-height:1;margin-bottom:14px}
+.ticket ul,.ticket ol{margin:0;padding-left:20px;display:grid;gap:3px;font-weight:600;font-size:16px}
+.ticket h4{margin:18px 0 6px;font:600 13px/1.2 var(--f-b);letter-spacing:.2em}
+.ticket .stub{position:relative;border-top:3px dashed var(--ink);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px;background:var(--yellow)}
+.ticket .stub::before,.ticket .stub::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:var(--bg);top:-15px}
+.ticket .stub::before{left:-14px}.ticket .stub::after{right:-14px}
+.ticket .stub .code{font:13px/1.6 var(--f-d);letter-spacing:.26em}
+.go{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;background:var(--ink);color:var(--yellow);text-decoration:none;font:400 21px/1.2 var(--f-k);padding:15px 20px;transition:background .2s,color .2s}
+.go:hover{background:var(--paper);color:var(--ink)}
+@media (min-width:760px){.ticket{grid-template-columns:minmax(0,1fr) 300px}.ticket .main{padding:32px 34px}.ticket .stub{border-top:0;border-left:3px dashed var(--ink)}.ticket .stub::before,.ticket .stub::after{left:-15px;right:auto}.ticket .stub::before{top:-14px}.ticket .stub::after{top:auto;bottom:-14px}}
+.links{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-block;padding:9px 16px;border:1.5px solid var(--paper);text-decoration:none;font-size:15.5px;font-weight:600;transition:background .2s,color .2s}
+.links a:hover{background:var(--paper);color:var(--ink)}
+
+/* 푸터 */
+.foot{margin-top:96px;padding:0 0 60px;position:relative;overflow:hidden}
+.foot .tapes{margin:0 0 46px}
+.foot h2{font-size:clamp(44px,12vw,104px);line-height:1;margin-bottom:18px}
+.foot h2 em{font-style:normal;color:var(--yellow)}
+.foot p{color:#e2ded6;max-width:36ch}
+.foot .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;max-width:none}
+.foot .cta a{font:400 18px/1 var(--f-k);color:var(--ink);background:var(--yellow);text-decoration:none;padding:13px 20px;transition:background .2s}
+.foot .cta a.o{background:none;color:var(--paper);border:1.5px solid var(--paper);padding:11.5px 18.5px}
+.foot .cta a:hover{background:var(--paper);color:var(--ink)}
+.foot .meta{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:14px;color:var(--mute)}
+
+/* ===== 기타 케이블 매듭 ===== */
+main{position:relative}
+.cable{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:hidden;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cable.back{z-index:0}.cable.front{z-index:3}
+.hero,.sec,.foot{position:relative;z-index:1}
+.cable .case{stroke:var(--ink);stroke-width:10}
+.cable .core{stroke:var(--yellow);stroke-width:5}
+.cable .plug{transition:opacity .2s}
+.go.on{animation:click .5s ease}
+@keyframes click{35%{transform:scale(.95);box-shadow:0 0 0 6px var(--paper)}}
+@media (min-width:900px){.cable .case{stroke-width:12}.cable .core{stroke-width:6}}
 </style>
 </head>
 <body>
-<canvas id="bg" aria-hidden="true"></canvas>
-
-<style>
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px;padding:0 16px;transition:transform .3s ease;background:rgba(8,8,12,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav.hide{transform:translateY(-101%)}.nav:focus-within{transform:none}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-d);font-size:21px;line-height:1;text-decoration:none}
-.brand img{height:34px;width:auto;display:block}
-@media (max-width:480px){.nav{height:54px;padding:0 10px}.brand img{height:30px}.brand span{display:none}.nav ul a{padding:7px 9px;font-size:14.5px}}
-.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0}
-.nav ul a{display:block;padding:7px 12px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mute);transition:background .2s,color .2s}
-.nav ul a:hover{background:var(--ink2);color:var(--paper)}
-main{position:relative;z-index:1}
-.wrap{width:min(780px,100% - 32px);margin-inline:auto}
-</style>
-<header class="nav">
-  <a class="brand" href="#top" data-go="top" aria-label="맨 위로">
-    <img src="__LOGO_NAV__" alt="" width="44" height="34"><span>노래매듭</span>
-  </a>
-  <nav aria-label="섹션">
-    <ul>
-      <li><a href="#history" data-go="history">연혁</a></li>
-      <li><a href="#plan" data-go="plan">계획</a></li>
-      <li><a href="#support" data-go="support">지원</a></li>
-      <li><a href="#videos" data-go="videos">영상</a></li>
-      <li><a href="#apply" data-go="apply">신청</a></li>
-    </ul>
-  </nav>
+<header class="top" id="topbar">
+  <a class="brand" href="#top" data-go="top" aria-label="노래매듭 맨 위로"><img src="__LOGO_NAV__" alt="" width="44" height="34"></a>
+  <ul class="inl" aria-label="섹션 바로가기">
+    <li><a href="#history" data-go="history"><i>01</i>연혁</a></li>
+    <li><a href="#plan" data-go="plan"><i>02</i>계획</a></li>
+    <li><a href="#support" data-go="support"><i>03</i>지원</a></li>
+    <li><a href="#videos" data-go="videos"><i>04</i>영상</a></li>
+    <li><a href="#apply" data-go="apply"><i>05</i>신청</a></li>
+  </ul>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="sheet"><span class="bars" aria-hidden="true"></span><span id="mtxt">MENU</span></button>
 </header>
 
+<div class="sheet" id="sheet" aria-label="전체 메뉴">
+  <ol>
+    <li><a href="#history" data-go="history"><b>01</b>연혁<small>HISTORY</small></a></li>
+    <li><a href="#plan" data-go="plan"><b>02</b>계획<small>PLAN</small></a></li>
+    <li><a href="#support" data-go="support"><b>03</b>지원<small>SUPPORT</small></a></li>
+    <li><a href="#videos" data-go="videos"><b>04</b>영상<small>VIDEO</small></a></li>
+    <li><a href="#apply" data-go="apply"><b>05</b>신청<small>APPLY</small></a></li>
+  </ol>
+  <div class="sm"><a href="https://www.instagram.com/kmu_songknot/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%85%B8%EB%9E%98%EB%A7%A4%EB%93%AD" target="_blank" rel="noopener">YouTube</a></div>
+</div>
+
 <main id="top">
-<style>
-.hero{min-height:100svh;display:flex;flex-direction:column;padding:64px 0 36px;text-align:center}
-.hero .logo{flex:1;display:grid;place-items:center;min-height:0}
-.hero img{display:block;width:min(88vw,50svh*1.285,780px);height:auto;filter:drop-shadow(0 0 40px rgba(255,225,77,.12))}
-.hero h1{font-size:clamp(52px,13vw,104px);line-height:1;margin:0 0 12px;text-shadow:4px 4px 0 var(--pink)}
-.hero p.lead{font-size:clamp(18px,3.4vw,22px);margin-inline:auto;max-width:28ch;line-height:1.55}
-</style>
+<svg class="cable back" id="cback" aria-hidden="true"></svg>
+<svg class="cable front" id="cfront" aria-hidden="true"></svg>
+<p class="sr">노래매듭은 1991년에 시작한 국민대학교 창의공과대학 밴드동아리입니다. 연혁, 활동 계획, 지원과 연습, 공연 영상, 신입 부원 신청 순서로 구성되어 있습니다.</p>
+
 <section class="hero" id="hero">
-  <div class="logo"><img src="__LOGO__" alt="SONG KNOT 로고" width="766" height="596"></div>
-  <div class="wrap">
+  <div class="num" aria-hidden="true" id="num">1991</div>
+  <div class="stage">
+    <img src="__LOGO__" alt="SONG KNOT 로고" width="766" height="596">
     <h1>노래매듭</h1>
-    <p class="lead"><span class="since">SINCE 1991</span><br>국민대 창의공대 밴드</p>
+    <p class="sub"><b>SINCE 1991</b>국민대 창의공대 밴드</p>
+  </div>
+  <div class="tapes" aria-hidden="true">
+    <div class="tape w"><span id="tw"></span></div>
+    <div class="tape y"><span id="ty"></span></div>
   </div>
 </section>
 
-<style>
-.sec{padding:72px 0;scroll-margin-top:60px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:28px}
-.sec-head .no{font-family:var(--f-d);font-size:20px;color:var(--pink)}
-.sec-head h2{font-size:clamp(36px,9vw,58px);line-height:1.1}
-.tag{font-size:13px;color:var(--ink);background:var(--yellow);padding:1px 9px;border-radius:999px}
-.card{background:rgba(8,8,12,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1.5px solid var(--line);border-radius:20px;padding:22px}
-.card h3{font-size:23px;margin-bottom:6px}
-.card p,.card li{color:#e2ded6}
-.tl{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.tl li{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start;padding:16px 20px}
-.tl .yr{font-family:var(--f-d);font-size:28px;color:var(--pink);line-height:1.25}
-.tl h3{font-size:19px;line-height:1.35}.tl p{font-size:15.5px;line-height:1.55}
-@media (max-width:700px){.card,.vbtn{background:rgba(8,8,12,.52);backdrop-filter:none;-webkit-backdrop-filter:none}.card p,.card li{text-shadow:0 1px 3px rgba(0,0,0,.7)}}
-</style>
-<div class="hz" aria-hidden="true"></div>
 <section class="sec" id="history">
   <div class="wrap">
-    <div class="sec-head"><span class="no">01</span><h2>활동 연혁</h2></div>
-    <ol class="tl">
-      <li class="card"><span class="yr">2026</span><div><h3>창립제, 제45회 정기공연, 겨울공연</h3><p>9월 창립제 영상 30개, 정기공연 28개, 겨울공연 32개입니다.</p></div></li>
-      <li class="card"><span class="yr">2025</span><div><h3>창립제, 제44회 정기공연, 겨울공연</h3><p>공연을 세 번 했고, 영상은 공연마다 13개입니다.</p></div></li>
-      <li class="card"><span class="yr">2024</span><div><h3>창립제와 제43회 정기공연</h3><p>창립제 영상 14개, 정기공연 영상 15개를 남겼습니다.</p></div></li>
-      <li class="card"><span class="yr">2023</span><div><h3>창립제</h3><p>인스타그램 하이라이트에 2023 창립제 기록이 있습니다.</p></div></li>
-      <li class="card"><span class="yr">2022</span><div><h3>제41회 정기공연</h3><p>정기공연 영상 13개가 채널에 정리되어 있습니다.</p></div></li>
-      <li class="card"><span class="yr">2019</span><div><h3>제40회 창립제</h3><p>창립제 무대를 영상 6개로 남겼습니다.</p></div></li>
-      <li class="card"><span class="yr">2018</span><div><h3>제39회 창립제</h3><p>유튜브 채널에 올라온 가장 오래된 공연 기록입니다.</p></div></li>
-      <li class="card"><span class="yr">1991</span><div><h3>노래매듭 시작</h3><p>국민대학교 창의공과대학 밴드동아리가 만들어졌습니다.</p></div></li>
+    <header class="sh rv"><div><span class="no">01</span><h2>연혁</h2></div><div class="en">HISTORY</div></header>
+    <ol class="led">
+      <li class="rv"><span class="yr">2026</span><h3>창립제, 제45회 정기공연, 겨울공연</h3><p>9월 창립제 영상 30개, 정기공연 28개, 겨울공연 32개입니다.</p></li>
+      <li class="rv"><span class="yr">2025</span><h3>창립제, 제44회 정기공연, 겨울공연</h3><p>공연을 세 번 했고, 영상은 공연마다 13개입니다.</p></li>
+      <li class="rv"><span class="yr">2024</span><h3>창립제와 제43회 정기공연</h3><p>창립제 영상 14개, 정기공연 영상 15개를 남겼습니다.</p></li>
+      <li class="rv"><span class="yr">2023</span><h3>창립제</h3><p>인스타그램 하이라이트에 2023 창립제 기록이 있습니다.</p></li>
+      <li class="rv"><span class="yr">2022</span><h3>제41회 정기공연</h3><p>정기공연 영상 13개가 채널에 정리되어 있습니다.</p></li>
+      <li class="rv"><span class="yr">2019</span><h3>제40회 창립제</h3><p>창립제 무대를 영상 6개로 남겼습니다.</p></li>
+      <li class="rv"><span class="yr">2018</span><h3>제39회 창립제</h3><p>유튜브 채널에 올라온 가장 오래된 공연 기록입니다.</p></li>
+      <li class="rv root"><span class="yr">1991</span><h3>노래매듭 시작</h3><p>국민대학교 창의공과대학 밴드동아리가 만들어졌습니다.</p></li>
     </ol>
   </div>
 </section>
 
-<style>
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media (max-width:620px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.q{display:inline-block;font-family:var(--f-d);font-size:15px;padding:2px 12px;border-radius:999px;margin-bottom:10px;color:var(--ink)}
-.q.a{background:var(--pink)}.q.b{background:var(--yellow)}.q.c{background:var(--paper)}.q.d{background:var(--mute)}
-</style>
 <section class="sec" id="plan">
   <div class="wrap">
-    <div class="sec-head"><span class="no">02</span><h2>활동 계획</h2><span class="tag">예시 내용</span></div>
-    <div class="grid2">
-      <div class="card"><span class="q a">1분기</span><h3>신입 부원 모집과 입부</h3><p>입부 지원서를 받고 신입 부원과 첫 합주를 합니다.</p></div>
-      <div class="card"><span class="q b">2분기</span><h3>제46회 정기공연 준비</h3><p>합주하며 정기공연을 준비하고, 무대는 영상으로 남깁니다.</p></div>
-      <div class="card"><span class="q c">3분기</span><h3>창립제</h3><p>9월 창립제를 준비하고, 팀별 공연 영상을 유튜브에 올립니다.</p></div>
-      <div class="card"><span class="q d">4분기</span><h3>겨울공연</h3><p>겨울공연을 하고, 공연 영상을 재생목록에 정리합니다.</p></div>
+    <header class="sh rv"><div><span class="no">02</span><h2>계획</h2></div><div class="en"><span>PLAN</span><span class="tag">예시 내용</span></div></header>
+    <div class="hint" aria-hidden="true">옆으로 넘기기 →</div>
+    <div class="plan rv" tabindex="0" role="group" aria-label="분기별 활동 계획, 좌우로 스크롤">
+      <article><div class="q" aria-hidden="true">Q1</div><div><small>1분기</small><h3>신입 부원 모집과 입부</h3><p>입부 지원서를 받고 신입 부원과 첫 합주를 합니다.</p></div></article>
+      <article><div class="q" aria-hidden="true">Q2</div><div><small>2분기</small><h3>제46회 정기공연 준비</h3><p>합주하며 정기공연을 준비하고, 무대는 영상으로 남깁니다.</p></div></article>
+      <article><div class="q" aria-hidden="true">Q3</div><div><small>3분기</small><h3>창립제</h3><p>9월 창립제를 준비하고, 팀별 공연 영상을 유튜브에 올립니다.</p></div></article>
+      <article><div class="q" aria-hidden="true">Q4</div><div><small>4분기</small><h3>겨울공연</h3><p>겨울공연을 하고, 공연 영상을 재생목록에 정리합니다.</p></div></article>
     </div>
   </div>
 </section>
 
-<style>
-.sup{display:grid;gap:14px}
-.sup ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
-.pair{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.pair span{font-family:var(--f-d);font-size:15px;padding:3px 12px;border:1.5px solid var(--pink);border-radius:999px}
-</style>
 <section class="sec" id="support">
   <div class="wrap">
-    <div class="sec-head"><span class="no">03</span><h2>지원과 연습</h2><span class="tag">예시 내용</span></div>
-    <div class="sup">
-      <div class="card"><h3>지원비</h3>
-        <ul>
-          <li>스틱, 기타 줄, 케이블 같은 소모품은 학기당 ○○만 원까지 지원합니다.</li>
-          <li>합주실 대관비 일부를 부에서 부담합니다.</li>
-          <li>공연과 영상 촬영에 드는 비용은 공연 때마다 따로 편성합니다.</li>
-        </ul>
-      </div>
-      <div class="card"><h3>연습</h3>
-        <ul>
-          <li>정기 합주는 주 2회, ○요일과 ○요일 저녁에 합니다.</li>
-          <li>파트 연습은 합주실 예약표로 자유롭게 잡습니다.</li>
-          <li>공연 두 주 전부터는 전체 리허설을 추가합니다.</li>
-        </ul>
-      </div>
-      <div class="card"><h3>멘토 멘티</h3>
-        <p>신입 부원 한 명에게 같은 파트 선배 한 명이 붙습니다. 첫 학기 동안 악기 세팅과 합주 방법을 알려 줍니다.</p>
-        <div class="pair" aria-label="멘토 멘티 파트"><span>보컬</span><span>기타</span><span>베이스</span><span>드럼</span><span>키보드</span></div>
-      </div>
+    <header class="sh rv"><div><span class="no">03</span><h2>지원</h2></div><div class="en"><span>SUPPORT</span><span class="tag">예시 내용</span></div></header>
+    <div class="acc rv">
+      <details name="sup" open><summary><b>A</b><span>지원비</span></summary><div class="body"><ul>
+        <li>스틱, 기타 줄, 케이블 같은 소모품은 학기당 ○○만 원까지 지원합니다.</li>
+        <li>합주실 대관비 일부를 부에서 부담합니다.</li>
+        <li>공연과 영상 촬영에 드는 비용은 공연 때마다 따로 편성합니다.</li></ul></div></details>
+      <details name="sup"><summary><b>B</b><span>연습</span></summary><div class="body"><ul>
+        <li>정기 합주는 주 2회, ○요일과 ○요일 저녁에 합니다.</li>
+        <li>파트 연습은 합주실 예약표로 자유롭게 잡습니다.</li>
+        <li>공연 두 주 전부터는 전체 리허설을 추가합니다.</li></ul></div></details>
+      <details name="sup"><summary><b>C</b><span>멘토 멘티</span></summary><div class="body"><p>신입 부원 한 명에게 같은 파트 선배 한 명이 붙습니다. 첫 학기 동안 악기 세팅과 합주 방법을 알려 줍니다.</p>
+        <div class="pair" aria-label="멘토 멘티 파트"><span>보컬</span><span>기타</span><span>베이스</span><span>드럼</span><span>키보드</span></div></div></details>
     </div>
   </div>
 </section>
 
-<style>
-.player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--ink2);border:1.5px solid var(--line);display:grid;place-items:center;text-align:center}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.player .ph{padding:20px;display:grid;gap:10px;justify-items:center}
-.player .ph b{font-family:var(--f-d);font-weight:400;font-size:24px}
-.player .ph span{color:var(--mute);font-size:15px}
-.play{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-d);font-size:19px;background:var(--pink);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;box-shadow:0 5px 0 #a3126a}
-.play:hover{transform:translateY(1px);box-shadow:0 4px 0 #a3126a}
-.vlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-@media (max-width:620px){.vlist{grid-template-columns:minmax(0,1fr)}}
-.vbtn{font:inherit;text-align:left;color:inherit;background:rgba(8,8,12,.8);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;cursor:pointer;transition:border-color .2s,background .2s}
-.vbtn:hover{border-color:var(--mute)}
-.vbtn[aria-pressed="true"]{border-color:var(--pink);background:rgba(248,40,160,.16)}
-.vbtn b{display:block;font-family:var(--f-d);font-weight:400;font-size:18px}
-.vbtn small{color:var(--mute);font-size:14px}
-.chlink{margin-top:16px}
-.player .poster{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
-.player .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-.player .poster .pb{position:relative;width:64px;height:64px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 5px 0 #a3126a}
-.player .poster .pb svg{width:26px;fill:#fff;margin-left:4px}
-.player .poster .tt{position:absolute;left:14px;right:14px;bottom:12px;text-align:left;font-family:var(--f-d);font-size:clamp(17px,4.6vw,24px);text-shadow:0 2px 8px #000}
-.vbtn{display:block;width:100%}
-</style>
 <section class="sec" id="videos">
   <div class="wrap">
-    <div class="sec-head"><span class="no">04</span><h2>지난 공연 영상</h2></div>
-    <div class="player" id="player" aria-live="polite"></div>
-    <div class="vlist" id="vlist"></div>
-    <a class="play chlink" href="https://www.youtube.com/@%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%85%B8%EB%9E%98%EB%A7%A4%EB%93%AD" target="_blank" rel="noopener">▶ 유튜브에서 전체 영상 보기</a>
+    <header class="sh rv"><div><span class="no">04</span><h2>영상</h2></div><div class="en">VIDEO</div></header>
+    <div class="vid rv">
+      <div class="pwrap">
+        <div class="player" id="player" aria-live="polite"></div>
+        <div class="now"><em>NOW PLAYING</em><span id="nowt"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      </div>
+      <ol class="trk" id="vlist"></ol>
+    </div>
+    <a class="chbtn" href="https://www.youtube.com/@%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%85%B8%EB%9E%98%EB%A7%A4%EB%93%AD" target="_blank" rel="noopener">유튜브에서 전체 영상 보기 <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
-<style>
-.ap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media (max-width:620px){.ap-grid{grid-template-columns:minmax(0,1fr)}}
-.ap-grid ul,.ap-grid ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
-.ap-act{margin-top:18px}
-.ap-btn{display:inline-block;font-family:var(--f-d);font-size:21px;color:#fff;background:var(--pink);text-decoration:none;padding:13px 28px;border-radius:999px;box-shadow:0 5px 0 #a3126a}
-.ap-btn:hover{transform:translateY(1px);box-shadow:0 4px 0 #a3126a}
-.ap-links{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ap-links a{display:inline-block;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px;background:rgba(8,8,12,.6)}
-.ap-links a:hover{border-color:var(--pink)}
-</style>
 <section class="sec" id="apply">
   <div class="wrap">
-    <div class="sec-head"><span class="no">05</span><h2>신입 부원 신청</h2><span class="tag">예시 내용</span></div>
-    <div class="ap-grid">
-      <div class="card"><h3>모집 안내</h3>
+    <header class="sh rv"><div><span class="no">05</span><h2>신청</h2></div><div class="en"><span>APPLY</span><span class="tag">예시 내용</span></div></header>
+    <div class="ticket rv">
+      <div class="main">
+        <div class="adm"><span>ADMIT ONE</span><span class="tag">신입 부원</span></div>
+        <h3>같이 합주해요</h3>
         <ul>
           <li>모집 기간은 <span style="white-space:nowrap">○월 ○일</span>~<span style="white-space:nowrap">○월 ○일</span>입니다.</li>
           <li>보컬, 기타, 베이스, 드럼, 키보드를 모집합니다.</li>
           <li>악기를 처음 잡아 본 사람도 지원할 수 있습니다.</li>
           <li>신청 후 면담 일정은 적어 준 연락처로 알려 드립니다.</li>
         </ul>
-      </div>
-      <div class="card"><h3>신청서에 적는 내용</h3>
+        <h4>신청서에 적는 내용</h4>
         <ol>
           <li>이름, 학과와 학번</li>
           <li>연락처</li>
@@ -213,9 +319,12 @@ main{position:relative;z-index:1}
           <li>지원 동기, 해 보고 싶은 곡</li>
         </ol>
       </div>
+      <div class="stub">
+        <div class="code" aria-hidden="true">SONG-KNOT<br>SINCE 1991</div>
+        <a class="go" id="apbtn" href="#" target="_blank" rel="noopener"><span>지원서 작성하기</span><span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-    <div class="ap-act"><a class="ap-btn" id="apbtn" href="#" target="_blank" rel="noopener">입부 지원서 작성하기 ↗</a></div>
-    <ul class="ap-links" aria-label="노래매듭 소통 창구">
+    <ul class="links" aria-label="노래매듭 소통 창구">
       <li><a href="https://forms.gle/3hVVuRx2ezfMF9287" target="_blank" rel="noopener">노래매듭 소리함 ↗</a></li>
       <li><a href="https://open.kakao.com/o/sen9BPii" target="_blank" rel="noopener">1:1 익명 소통방 ↗</a></li>
       <li><a href="https://www.instagram.com/kmu_songknot/" target="_blank" rel="noopener">인스타그램 ↗</a></li>
@@ -223,77 +332,64 @@ main{position:relative;z-index:1}
   </div>
 </section>
 
-<style>
-.foot{padding:88px 0 120px}
-.foot h2{font-size:clamp(34px,8vw,52px);margin-bottom:10px}
-.foot p{color:#e2ded6;max-width:34ch}
-.foot .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.foot .cta a{font-family:var(--f-d);color:#fff;background:var(--pink);text-decoration:none;padding:10px 20px;border-radius:999px;box-shadow:0 4px 0 #a3126a}
-.foot .contact{margin-top:18px;font-size:15px;color:var(--mute)}
-</style>
-<div class="hz" aria-hidden="true"></div>
 <footer class="foot">
+  <div class="tapes" aria-hidden="true">
+    <div class="tape w"><span id="fw"></span></div>
+    <div class="tape y"><span id="fy"></span></div>
+  </div>
   <div class="wrap">
-    <h2>같이 합주할 분,<br>연락 주세요</h2>
-    <p>악기를 처음 해 봐도 지원할 수 있습니다. 같은 파트 선배가 알려 줍니다.</p>
-    <p class="cta"><a href="https://www.instagram.com/kmu_songknot/" target="_blank" rel="noopener">인스타그램 @kmu_songknot ↗</a><a href="https://www.youtube.com/@%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%85%B8%EB%9E%98%EB%A7%A4%EB%93%AD" target="_blank" rel="noopener">유튜브 ↗</a></p>
-    <p class="contact">영상 관련 문의는 인스타그램 DM으로 받습니다.</p>
+    <h2 class="rv">같이 합주할 분,<br><em>연락 주세요</em></h2>
+    <p class="rv">악기를 처음 해 봐도 지원할 수 있습니다. 같은 파트 선배가 알려 줍니다.</p>
+    <p class="cta rv"><a href="https://www.instagram.com/kmu_songknot/" target="_blank" rel="noopener">인스타그램 @kmu_songknot ↗</a><a class="o" href="https://www.youtube.com/@%EA%B5%AD%EB%AF%BC%EB%8C%80%ED%95%99%EA%B5%90%EB%85%B8%EB%9E%98%EB%A7%A4%EB%93%AD" target="_blank" rel="noopener">유튜브 ↗</a></p>
+    <div class="meta"><span>영상 관련 문의는 인스타그램 DM으로 받습니다.</span><span>노래매듭 · 국민대학교 창의공과대학 밴드동아리</span></div>
   </div>
 </footer>
 </main>
 
-<style>
-/* ===== 새 로고에 맞춘 각진 배지 스킨: 흑백 + 노랑 포인트 ===== */
-body{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1'%3E%3Cpath d='M28 1 55 16v31L28 62 1 47V16ZM28 62v34M1 47v34M55 47v34'/%3E%3C/g%3E%3C/svg%3E")}
-.hz{height:12px;background:repeating-linear-gradient(135deg,var(--yellow) 0 14px,var(--ink) 14px 28px);position:relative;z-index:1}
-.hero h1{text-shadow:4px 4px 0 var(--pink);letter-spacing:.02em}
-.hero .since{display:inline-block;background:var(--yellow);color:var(--ink);font-family:var(--f-d);padding:0 14px;margin-bottom:8px;transform:skewX(-8deg);letter-spacing:.06em}
-.hero p.lead{font-weight:600}
-.nav{background:rgba(10,10,11,.9);border-bottom:1px solid var(--line)}
-.nav ul a{border-radius:0;border-bottom:3px solid transparent;padding:8px 11px 5px}
-.nav ul a:hover{background:none;color:var(--paper);border-bottom-color:var(--pink)}
-.sec-head .no{color:var(--ink);background:var(--pink);padding:0 8px;font-size:18px;transform:skewX(-8deg);align-self:center}
-.sec-head h2{letter-spacing:.01em}
-.tag{border-radius:0;transform:skewX(-8deg);padding:1px 10px;font-weight:600}
-.card,.vbtn,.ap-links a{border:0;border-left:3px solid var(--pink);border-radius:0;background:rgba(21,21,24,.94);backdrop-filter:none;-webkit-backdrop-filter:none;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
-.card h3{letter-spacing:.01em}
-.tl .yr{color:var(--pink)}
-.q{border-radius:0;transform:skewX(-8deg);font-weight:600}
-.pair span{border-radius:0;border-width:0 0 0 3px;background:var(--ink2);padding:4px 14px}
-.player{border-radius:0;border:0;border-left:3px solid var(--pink);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
-.vbtn{padding:10px 14px 10px 14px}
-.vbtn:hover{background:#1d1d21}
-.vbtn[aria-pressed="true"]{border-left-color:#fff;background:#26260f}
-.vbtn small{color:var(--mute)}
-.play,.ap-btn,.foot .cta a{border-radius:0;color:var(--ink);background:var(--pink);box-shadow:none;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));font-weight:400}
-.play:hover,.ap-btn:hover,.foot .cta a:hover{transform:none;background:#fff;box-shadow:none}
-.ap-links a{padding:7px 16px;background:rgba(21,21,24,.94)}
-.ap-links a:hover{background:#1d1d21;border-left-color:#fff}
-.player .poster .pb{border-radius:0;box-shadow:none;background:var(--pink);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
-.player .poster .pb svg{fill:var(--ink)}
-.player .poster img{opacity:.5}
-.foot h2{letter-spacing:.01em}
-@media (max-width:700px){.card,.vbtn{background:rgba(21,21,24,.94)}.card p,.card li{text-shadow:none}}
-</style>
-<script src="__THREE__"></script>
 <script>
 (function(){
-const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-const sm=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
-const lerp=(a,b,t)=>a+(b-a)*t;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
 
-/* ---------- 메뉴 이동 ---------- */
+/* ---------- 테이프 문구 ---------- */
+function tape(id,txt){const el=$(id);const one=txt.map(t=>t+'<i>●</i>').join('');el.innerHTML=one.repeat(6);el.style.animationDuration=''}
+tape('ty',['SINCE 1991','국민대 창의공대 밴드','창립제','정기공연','겨울공연']);
+tape('tw',['SONG KNOT','노래매듭','LIVE','BAND','SINCE 1991']);
+tape('fy',['같이 합주해요','신입 부원 모집','SONG KNOT','SINCE 1991']);
+tape('fw',['노래매듭','창립제','정기공연','겨울공연','LIVE']);
+
+/* ---------- 메뉴 ---------- */
+const top=$('topbar'),sheet=$('sheet'),mbtn=$('mbtn'),mtxt=$('mtxt');
+function setMenu(o){sheet.classList.toggle('open',o);document.body.classList.toggle('lock',o);mbtn.setAttribute('aria-expanded',o);mtxt.textContent=o?'CLOSE':'MENU'}
+mbtn.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open')){setMenu(false);mbtn.focus()}});
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
+  const wasOpen=sheet.classList.contains('open');setMenu(false);
   const id=a.dataset.go;
-  if(id==='top'){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
-  const t=document.getElementById(id);
-  if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  const go=()=>{if(id==='top'){scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+    const t=$(id);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+  wasOpen?setTimeout(go,60):go();
 }));
+
+/* ---------- 상단바: 내리면 숨고, 올리면 나타난다 ---------- */
+(function(){let last=scrollY,tick=false;
+  function upd(){const y=scrollY,dy=y-last;if(y<80||dy<-6)top.classList.remove('hide');else if(dy>6&&!document.body.classList.contains('lock'))top.classList.add('hide');if(Math.abs(dy)>6||y<80)last=y;tick=false}
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true})})();
+
+/* ---------- 등장 효과, 첫 화면 숫자 시차 ---------- */
+(function(){
+  const els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.05});
+  els.forEach(e=>io.observe(e));
+  const num=$('num');let t=false;
+  if(!reduce)addEventListener('scroll',()=>{if(t)return;t=true;requestAnimationFrame(()=>{const y=Math.min(scrollY,innerHeight);num.style.transform='translate(-50%,calc(-50% + '+(y*.22)+'px))';t=false})},{passive:true});
+})();
 
 /* ---------- 영상 ----------
    url에는 유튜브 주소나 11글자 영상 ID를 그대로 넣으면 됩니다.
-   EMBED가 true이면 카드를 눌렀을 때 페이지 안에서 재생, false이면 유튜브가 새 탭으로 열립니다. */
+   EMBED가 true이면 목록을 눌렀을 때 페이지 안에서 재생, false이면 유튜브가 새 탭으로 열립니다. */
 const EMBED=false;
 const VIDEOS=[
   {url:'AkL-Ovm8Hjk',title:'극아타 · 흔들리는시간속에',meta:'창립제 · 화려한복귀 · 2026.09.19'},
@@ -311,16 +407,16 @@ const VIDEOS=[
 ];
 function ytId(x){x=String(x||'').trim();if(/^[\w-]{11}$/.test(x))return x;const m=x.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live|v)\/)([\w-]{11})/);return m?m[1]:''}
 const VS=VIDEOS.map(v=>({id:ytId(v.url),title:v.title,meta:v.meta}));
-const player=document.getElementById('player'),vlist=document.getElementById('vlist');
+const player=$('player'),vlist=$('vlist'),nowt=$('nowt');
 function show(i){
   const v=VS[i];
   vlist.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+  nowt.textContent=String(i+1).padStart(2,'0')+'  '+v.title;
   player.textContent='';
   const b=document.createElement('button');b.type='button';b.className='poster';b.setAttribute('aria-label',v.title+' 재생');
   const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.onerror=()=>im.remove();im.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
   b.appendChild(im);
-  b.insertAdjacentHTML('beforeend','<span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12Z"/></svg></span><span class="tt"></span>');
-  b.querySelector('.tt').textContent=v.title;
+  b.insertAdjacentHTML('beforeend','<span class="pb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v19L21 12Z"/></svg></span>');
   b.addEventListener('click',()=>{
     if(!EMBED){window.open('https://www.youtube.com/watch?v='+encodeURIComponent(v.id),'_blank','noopener');return}
     const f=document.createElement('iframe');
@@ -332,211 +428,117 @@ function show(i){
   player.appendChild(b);
 }
 VS.forEach((v,i)=>{
-  const b=document.createElement('button');b.type='button';b.className='vbtn';
-  b.innerHTML='<b></b><small></small>';
+  const li=document.createElement('li');
+  const b=document.createElement('button');b.type='button';
+  b.innerHTML='<span class="n"></span><span><b></b><small></small></span>';
+  b.querySelector('.n').textContent=String(i+1).padStart(2,'0');
   b.querySelector('b').textContent=v.title;b.querySelector('small').textContent=v.meta;
   b.addEventListener('click',()=>show(i));
-  vlist.appendChild(b);
+  li.appendChild(b);vlist.appendChild(li);
 });
 show(0);
 
+/* ---------- 기타 케이블: 첫 화면 잭에서 시작해 섹션마다 매듭을 짓고 신청 버튼에 꽂힌다 ---------- */
+(function(){
+  const NS='http://www.w3.org/2000/svg',main=$('top'),back=$('cback'),front=$('cfront'),btn=$('apbtn');
+  let pieces=[],total=0,endPlug=null,done=false,queued=false,lastKey='';
+  const pos=el=>{let x=0,y=0,e=el;while(e&&e!==main){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};
+  const mk=(tag,at,to)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);to.appendChild(e);return e};
+  function piece(d,svg){
+    const g=mk('g',{},svg),c=mk('path',{d,'class':'case'},g),y=mk('path',{d,'class':'core'},g),len=y.getTotalLength();
+    const pts=[];for(let l=0;;l+=12){const q=Math.min(l,len);pts.push([q,y.getPointAtLength(q).y]);if(q>=len)break}
+    pieces.push({paths:[c,y],len,start:total,pts});total+=len;
+  }
+  /* 잭 플러그: 케이블이 붙는 끝이 (0,0), 금속 끝이 +y 방향 */
+  function plug(svg,x,y,rot){
+    const g=mk('g',{'class':'plug',transform:'translate('+x+' '+y+') rotate('+rot+')'},svg);
+    mk('rect',{x:-7,y:0,width:14,height:22,rx:2,fill:'#f4f2ee',stroke:'#0a0a0b','stroke-width':2},g);
+    mk('rect',{x:-4,y:22,width:8,height:12,rx:1,fill:'#a9a8a4',stroke:'#0a0a0b','stroke-width':1.5},g);
+    mk('rect',{x:-4,y:25,width:8,height:2,fill:'#0a0a0b'},g);
+    return g;
+  }
+  function build(){
+    const W=main.clientWidth,H=main.scrollHeight;
+    const sub=pos(document.querySelector('.hero .sub')),b=pos(btn),ticket=pos(document.querySelector('.ticket'));
+    const secs=['history','plan','support','videos','apply'].map(id=>pos($(id)));
+    const key=[W,H,sub.y,b.x,b.y,ticket.y].concat(secs.map(q=>q.y)).join();
+    if(key===lastKey)return;lastKey=key;
+    back.textContent='';front.textContent='';pieces=[];total=0;
+    back.style.height=front.style.height=H+'px';
+    const margin=Math.max(16,(W-Math.min(1080,W-32))/2);
+    const gx=side=>side>0?W-Math.max(8,margin*.45):Math.max(8,margin*.45);
+    const s=W<700?1.15:1.5;
+
+    /* 시작: 잭은 첫 화면 문구 아래 */
+    let x=W/2,y=sub.y+sub.h+14;
+    plug(back,x,y+34,180);
+    y+=34;
+    let side=-1;
+    secs.forEach((q,i)=>{
+      const ky=q.y+50,kx=W/2+(W<700?(side>0?34:-34):(side>0?150:-150));
+      const dir=-side; /* 오른쪽에서 들어오면 왼쪽으로 진행 */
+      const X=v=>kx+dir*v*s,Y=v=>ky+v*s;
+      let d='M'+x+' '+y;
+      if(i===0){
+        const by=q.y-40;
+        d+=' C'+x+' '+(y+60)+' '+gx(side)+' '+(y+30)+' '+gx(side)+' '+Math.max(y+70,by-90);
+      }
+      const gy=q.y-24;
+      if(i>0)d+=' L'+gx(side)+' '+gy;
+      else d+=' L'+gx(side)+' '+gy;
+      d+=' C'+gx(side)+' '+Y(8)+' '+X(-90)+' '+Y(8)+' '+X(-50)+' '+Y(8);
+      d+=' C'+X(-16)+' '+Y(8)+' '+X(20)+' '+Y(8)+' '+X(20)+' '+Y(-12);
+      d+=' C'+X(20)+' '+Y(-27)+' '+X(10)+' '+Y(-31)+' '+X(0)+' '+Y(-31);
+      piece(d,back);
+      const out=dir>0?1:-1;
+      let e='M'+X(0)+' '+Y(-31)+' C'+X(-12)+' '+Y(-31)+' '+X(-20)+' '+Y(-24)+' '+X(-20)+' '+Y(-12);
+      e+=' C'+X(-20)+' '+Y(10)+' '+X(18)+' '+Y(8)+' '+X(50)+' '+Y(8);
+      const nx=gx(out);
+      e+=' C'+X(100)+' '+Y(8)+' '+nx+' '+Y(8)+' '+nx+' '+(Y(8)+44);
+      x=nx;y=Y(8)+44;
+      piece(e,back);
+      side=out;
+    });
+
+    /* 끝: 여백을 타고 내려와 신청 버튼에 꽂힌다 */
+    const ex=b.x+b.w+30,ey=b.y+b.h/2,rx=W-Math.max(8,margin*.45);
+    let d='M'+x+' '+y;
+    if(x!==rx)d+=' C'+x+' '+(y+90)+' '+rx+' '+(y+20)+' '+rx+' '+Math.min(ticket.y-20,y+150);
+    piece(d+' L'+rx+' '+(ticket.y-8),back);
+    const tx=Math.max(rx,ex+14);
+    piece('M'+rx+' '+(ticket.y-8)+' L'+rx+' '+(ey-40)+' C'+rx+' '+(ey-8)+' '+tx+' '+ey+' '+ex+' '+ey,front);
+    endPlug=plug(front,ex,ey,90);
+    draw();
+  }
+  function draw(){
+    queued=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const target=(reduce||scrollY>=max-4)?1e9:scrollY+innerHeight*.82;
+    let shown=0;
+    for(const p of pieces){
+      let n=0;
+      for(const [l,y] of p.pts){if(y>target)break;n=l}
+      if(n>=p.pts[p.pts.length-1][0])n=p.len;
+      p.paths.forEach(el=>{el.style.strokeDasharray=p.len+' '+(p.len+20);el.style.strokeDashoffset=p.len-n;el.style.visibility=n>0?'visible':'hidden'});
+      shown+=n;if(n<p.len){for(const q of pieces.slice(pieces.indexOf(p)+1))q.paths.forEach(el=>el.style.visibility='hidden');break}
+    }
+    const full=total>0&&shown>=total-1;
+    if(endPlug)endPlug.style.opacity=full?1:0;
+    if(full&&!done)btn.classList.add('on');
+    if(!full)btn.classList.remove('on');
+    done=full;
+  }
+  addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(draw)}},{passive:true});
+  let t;const later=()=>{clearTimeout(t);t=setTimeout(build,120)};
+  addEventListener('resize',()=>{later();draw()});
+  if('ResizeObserver' in window)new ResizeObserver(later).observe(main);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+  build();
+})();
+
 /* ---------- 신청 폼 ---------- */
 const FORM_URL='https://forms.gle/WfZD3PoSmbRE3t7r9';
-document.getElementById('apbtn').href=FORM_URL;
-
-/* ---------- 상단바: 내리면 숨고, 올리면 나타난다 ---------- */
-(function(){const nav=document.querySelector('.nav');let last=scrollY,tick=false;
-  function upd(){const y=scrollY,dy=y-last;if(y<80||dy<-6)nav.classList.remove('hide');else if(dy>6)nav.classList.add('hide');if(Math.abs(dy)>6||y<80)last=y;tick=false}
-  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true})})();
-
-/* ---------- 3D 점토 매듭과 리본 ---------- */
-if(!window.THREE)return;
-const cv=document.getElementById('bg');
-let R;
-try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){cv.hidden=true;return}
-R.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.5:2));
-R.outputEncoding=THREE.sRGBEncoding;
-const scene=new THREE.Scene();
-const FOV=30,cam=new THREE.PerspectiveCamera(FOV,1,10,8000);
-const srgb=h=>new THREE.Color(h).convertSRGBToLinear();
-const PINK=srgb('#ece9e1'),WHITE=srgb('#ffe14d'),YEL=srgb('#ffe14d');
-
-scene.add(new THREE.HemisphereLight(srgb('#f4f2ee'),srgb('#2a2a33'),1.0));
-const key=new THREE.DirectionalLight(srgb('#fff4ea'),1.0);key.position.set(-400,600,800);scene.add(key);
-const rim=new THREE.DirectionalLight(srgb('#8fb0ff'),0.55);rim.position.set(600,-300,-500);scene.add(rim);
-const pl=new THREE.PointLight(srgb('#fff0c0'),0.6,0,1);pl.position.set(0,0,340);scene.add(pl);
-
-/* 점토 표면: 손으로 주무른 듯한 아주 약한 요철 */
-function noiseTex(n,rx,ry){
-  const c=document.createElement('canvas');c.width=c.height=n;
-  const x=c.getContext('2d'),d=x.createImageData(n,n);
-  for(let i=0;i<n*n;i++){const v=120+Math.random()*90;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}
-  x.putImageData(d,0,0);
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t;
-}
-const clay=(color,bump,rough)=>new THREE.MeshPhysicalMaterial({color,roughness:rough==null?0.62:rough,metalness:0,clearcoat:0.35,clearcoatRoughness:0.55,bumpMap:bump,bumpScale:0.9,side:THREE.DoubleSide});
-
-/* 머리 매듭: 굵고 매끈한 세잎 매듭 */
-const knot=new THREE.Mesh(new THREE.TorusKnotGeometry(34,15.5,320,32,2,3),clay(PINK,noiseTex(32,18,4)));
-knot.scale.set(1,1,0.88);
-const tilt=new THREE.Group();tilt.add(knot);
-const head=new THREE.Group();head.add(tilt);scene.add(head);
-
-/* 별: 로고의 별을 말랑하게 부풀린 점토 별 */
-function starGeo(){
-  const sh=new THREE.Shape(),n=5,Ro=1,Ri=0.46;
-  for(let i=0;i<n*2;i++){
-    const r=i%2?Ri:Ro,a=-Math.PI/2+i*Math.PI/n;
-    i?sh.lineTo(Math.cos(a)*r,Math.sin(a)*r):sh.moveTo(Math.cos(a)*r,Math.sin(a)*r);
-  }
-  sh.closePath();
-  const g=new THREE.ExtrudeGeometry(sh,{depth:0.22,bevelEnabled:true,bevelThickness:0.2,bevelSize:0.17,bevelSegments:6});
-  g.center();return g;
-}
-const SG=starGeo(),starTex=noiseTex(32,2,2);
-const matW=clay(WHITE,starTex,0.7),matY=clay(YEL,starTex,0.7),matP=clay(PINK,starTex,0.7);
-const orbit=[];
-[[1.0,matW,0.0],[0.7,matY,2.1],[0.55,matW,4.2]].forEach(o=>{
-  const m=new THREE.Mesh(SG,o[1]);head.add(m);orbit.push({m,s:o[0],ph:o[2]});
-});
-
-/* 리본 */
-let W,H,u,camZ,docH,y0,y1,N,pts=[],ribbon=null,deco=[];
-const ribbonMat=new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.6,metalness:0,clearcoat:0.35,clearcoatRoughness:0.55,bumpMap:noiseTex(32,1,1),bumpScale:0.8,side:THREE.DoubleSide});
-const M=28;
-
-function buildPath(){
-  W=innerWidth;H=innerHeight;
-  u=clamp(Math.min(W,H)/700,0.7,1.2);
-  camZ=(H/2)/Math.tan(FOV/2*Math.PI/180);
-  cam.aspect=W/H;cam.position.z=camZ;cam.updateProjectionMatrix();
-  R.setSize(W,H,false);
-  docH=document.documentElement.scrollHeight;
-  y0=H*0.77;y1=Math.max(y0+400,docH-H*0.58);
-  N=Math.max(24,Math.ceil((y1-y0)/22));
-  const A=W<700?W*0.4:clamp(W/2-110,W*0.3,560),lam=Math.max(820,A*3.8);
-  pts=[];
-  for(let i=0;i<=N;i++){
-    const py=y0+(y1-y0)*i/N,env=sm(0,H*0.9,py-y0),ph=(py-y0)/lam*Math.PI*2;
-    pts.push(new THREE.Vector3(A*env*Math.sin(ph+0.6),-py,150*env*Math.sin(ph*0.7+1.2)));
-  }
-  buildRibbon();buildDeco();
-}
-function buildRibbon(){
-  if(ribbon){scene.remove(ribbon);ribbon.geometry.dispose()}
-  const V=M+1,rows=N+1;
-  const pos=new Float32Array(rows*V*3),uv=new Float32Array(rows*V*2),col=new Float32Array(rows*V*3);
-  const a0=25*u,b0=5.5*u;
-  const T=new THREE.Vector3(),B=new THREE.Vector3(),Nn=new THREE.Vector3(),ref=new THREE.Vector3(0,0,1);
-  for(let i=0;i<rows;i++){
-    const p=pts[i],pa=pts[Math.max(0,i-1)],pb=pts[Math.min(N,i+1)];
-    T.subVectors(pb,pa).normalize();
-    B.crossVectors(T,ref).normalize();
-    Nn.crossVectors(B,T).normalize();
-    const th=i*0.045+0.75*Math.sin(i*0.1),c=Math.cos(th),s=Math.sin(th);
-    for(let j=0;j<=M;j++){
-      const ph=j/M*Math.PI*2,cp=Math.cos(ph),sp=Math.sin(ph);
-      const ex=Math.sign(cp)*Math.pow(Math.abs(cp),0.5),ey=Math.sign(sp)*Math.pow(Math.abs(sp),0.5);
-      const lump=1+0.02*Math.sin(i*0.23+ph*3);
-      const lx=ex*a0*lump,ly=ey*b0*lump,bx=lx*c-ly*s,by=lx*s+ly*c;
-      const k=(i*V+j)*3;
-      pos[k]=p.x+B.x*bx+Nn.x*by;pos[k+1]=p.y+B.y*bx+Nn.y*by;pos[k+2]=p.z+B.z*bx+Nn.z*by;
-      /* 가운데는 핑크, 가장자리 파이핑은 흰색 */
-      const edge=sm(0.78,0.93,Math.abs(cp));
-      col[k]=lerp(PINK.r,WHITE.r,edge);col[k+1]=lerp(PINK.g,WHITE.g,edge);col[k+2]=lerp(PINK.b,WHITE.b,edge);
-      uv[(i*V+j)*2]=i/6;uv[(i*V+j)*2+1]=j/M*2;
-    }
-  }
-  const idx=new Uint32Array(N*M*6);let q=0;
-  for(let i=0;i<N;i++)for(let j=0;j<M;j++){
-    const a=i*V+j,b=a+V,c=a+1,d=b+1;
-    idx[q++]=a;idx[q++]=b;idx[q++]=c;idx[q++]=c;idx[q++]=b;idx[q++]=d;
-  }
-  const g=new THREE.BufferGeometry();
-  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));
-  g.setIndex(new THREE.BufferAttribute(idx,1));
-  g.computeVertexNormals();
-  g.setDrawRange(0,0);
-  ribbon=new THREE.Mesh(g,ribbonMat);ribbon.frustumCulled=false;scene.add(ribbon);
-}
-/* 리본 곁에 놓인 별: 매듭이 지나가면 통통 튀며 나타난다 */
-function buildDeco(){
-  deco.forEach(d=>scene.remove(d.m));deco=[];
-  const mats=[matW,matY,matP,matW];
-  const gap=Math.round(Math.max(520,H*0.9)/((y1-y0)/N));
-  for(let i=Math.round(gap*0.7),k=0;i<N-4;i+=gap,k++){
-    const p=pts[i],side=k%2?1:-1;
-    const m=new THREE.Mesh(SG,mats[k%4]);
-    const off=(70+30*(k%3))*u;
-    m.position.set(p.x+side*(W<700?off*0.7:off*1.6),p.y,p.z+30);
-    m.userData={i,base:(20+8*(k%3))*u,ph:k*1.7,rot:(k%2?1:-1)};
-    m.scale.setScalar(0.001);m.rotation.z=k*0.6;scene.add(m);deco.push({m});
-  }
-}
-
-/* 입력 */
-let tx=0,ty=0,vx=0,vy=0,dragging=false,lastX=0,lastY=0,rotX=0.35,rotY=0.4;
-const hero=document.getElementById('hero');
-addEventListener('pointermove',e=>{
-  tx=e.clientX/innerWidth-0.5;ty=e.clientY/innerHeight-0.5;
-  pl.position.x=e.clientX-innerWidth/2;
-  if(dragging&&!reduce){vy+=(e.clientX-lastX)*0.006;vx+=(e.clientY-lastY)*0.006}
-  lastX=e.clientX;lastY=e.clientY;
-},{passive:true});
-addEventListener('pointerup',()=>dragging=false);
-addEventListener('pointercancel',()=>dragging=false);
-
-let rt=0;
-const rebuild=()=>{clearTimeout(rt);rt=setTimeout(buildPath,150)};
-addEventListener('resize',rebuild);
-if('ResizeObserver' in window)new ResizeObserver(rebuild).observe(document.body);
-buildPath();
-
-let hp=scrollY+innerHeight*0.42,last=performance.now(),clock=0;
-function draw(now,dt){
-  clock+=dt;
-  const sy=scrollY,target=sy+H*0.42;
-  hp+=(target-hp)*(reduce?1:1-Math.pow(0.001,dt));
-  const f=(clamp(hp,y0,y1)-y0)/(y1-y0),idx=f*N,i0=Math.min(N-1,Math.floor(idx)),fr=idx-i0;
-  ribbon.geometry.setDrawRange(0,Math.max(0,Math.floor(idx))*M*6);
-  const a=pts[i0],b=pts[i0+1];
-  head.position.set(lerp(a.x,b.x,fr),lerp(a.y,b.y,fr),lerp(a.z,b.z,fr));
-  const hs=sm(H*0.3,H*1.2,sy),ramp=sm(H*0.2,H*0.6,sy),s=u*lerp(1.5,0.8,hs)*ramp*(1+0.5*sm(0.9,1,f));
-  head.visible=ramp>0.002;head.scale.setScalar(Math.max(0.0001,s));
-  /* 매듭 주위를 도는 별: 처음에는 크게 돌고 내려오면 매듭에 바짝 붙는다 */
-  orbit.forEach((o,k)=>{
-    const ang=clock*(0.7+k*0.25)+o.ph,rad=lerp(78+k*10,64+k*6,hs);
-    o.m.position.set(Math.cos(ang)*rad,Math.sin(ang*0.8)*rad*0.8,Math.sin(ang)*18);
-    o.m.scale.setScalar(o.s*lerp(20,17,hs));
-    o.m.rotation.set(0.2+Math.sin(ang)*0.25,Math.sin(ang*0.7)*0.7,Math.sin(ang*0.9)*0.5);
-  });
-  deco.forEach(d=>{
-    const ud=d.m.userData,reach=sm(ud.i-14,ud.i+4,idx);
-    const pop=reach<1?1+0.25*Math.sin(reach*Math.PI):1;
-    d.m.scale.setScalar(Math.max(0.001,ud.base*reach*pop));
-    d.m.rotation.y=Math.sin(clock*0.8+ud.ph)*0.7*ud.rot;d.m.rotation.x=0.2+Math.sin(clock*0.9+ud.ph)*0.2;
-    d.m.position.y=pts[ud.i].y+Math.sin(clock*1.1+ud.ph)*5;
-  });
-  if(!reduce){
-    rotY+=dt*0.5+vy;rotX+=vx;
-    const k=Math.pow(0.03,dt);vx*=k;vy*=k;
-    tilt.rotation.x=lerp(tilt.rotation.x,ty*0.7,0.08);
-    tilt.rotation.z=lerp(tilt.rotation.z,-tx*0.5,0.08);
-  }
-  knot.rotation.set(rotX,rotY,0);
-  cam.position.y=-(sy+H/2);
-  pl.position.y=cam.position.y;
-  R.render(scene,cam);
-}
-window.__draw=(dt)=>draw(performance.now(),dt);
-function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000);last=now;
-  if(!window.__stop&&!document.hidden)draw(now,dt);
-  requestAnimationFrame(frame);
-}
-requestAnimationFrame(frame);
+$('apbtn').href=FORM_URL;
 })();
 </script>
 </body>
