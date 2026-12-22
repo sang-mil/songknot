@@ -56,7 +56,7 @@ body.lock .top{transform:none;background:var(--ink)}
 /* ===== 첫 화면 ===== */
 .hero{position:relative;min-height:100svh;padding-top:54px;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
 .hero .num{position:absolute;left:50%;top:44%;z-index:-1;font:min(66vw,620px)/1 var(--f-d);color:transparent;-webkit-text-stroke:1.5px rgba(244,242,238,.12);transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;letter-spacing:.02em}
-.hero .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4svh,22px);padding:10px 16px 0;text-align:center}
+.hero .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4svh,22px);padding:10px 16px 56px;text-align:center}
 .hero .stage img{display:block;width:min(84vw,38svh*1.285,600px);height:auto;filter:drop-shadow(0 0 46px rgba(255,225,77,.16));animation:pop .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
 .hero h1{font-size:clamp(46px,12vw,92px);line-height:1;letter-spacing:.02em}
@@ -187,7 +187,7 @@ main{position:relative}
 .cable{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:hidden;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .cable.back{z-index:0}.cable.front{z-index:3}
 .hero,.sec,.foot{position:relative;z-index:1}
-.cable .case{stroke:var(--ink);stroke-width:10}
+.cable .case{stroke:var(--ink);stroke-width:10;stroke-linecap:butt}
 .cable .core{stroke:var(--yellow);stroke-width:5}
 .cable .plug{transition:opacity .2s}
 .go.on{animation:click .5s ease}
